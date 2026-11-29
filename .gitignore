@@ -1,5 +1,6 @@
 public/ascensionz
-public/downloads
+public/downloads/*
+!public/downloads/cv.html
 public/outdated
 test/
 TODO.txt

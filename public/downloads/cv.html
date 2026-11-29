@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIBOTE--MORAL_Noa_CV_01-12-26</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #294668;
+    --wine: #80394a;
+    --text: #555555;
+    --ink: #111;
+    --rule: #c3c6cb;
+    --body: "Montserrat", "Segoe UI", Arial, sans-serif;
+    --head: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: #d9dbe0; }
+  body {
+    font-family: var(--body);
+    font-size: 8.2pt;
+    line-height: 1.4;
+    color: var(--text);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    margin: 10mm auto;
+    padding: 14mm 20.5mm 0 20mm;
+    background: #fff;
+    overflow: hidden;
+    box-shadow: 0 2px 14px rgba(0,0,0,.25);
+  }
+  @media print {
+    html { background: none; }
+    .page { margin: 0; box-shadow: none; }
+  }
+  a { color: inherit; }
+  .u { text-decoration: underline; text-underline-offset: 1px; }
+
+  .name { display: flex; align-items: baseline; gap: 2.5mm; font-size: 10.5pt; color: #1c1c1c; line-height: 1.2; }
+  .name .site { font-size: 7.5pt; color: var(--text); text-decoration: none; }
+  h1 {
+    font-family: var(--head);
+    font-size: 18.5pt;
+    line-height: 1.1;
+    color: var(--navy);
+    margin-top: 4.2mm;
+    letter-spacing: .005em;
+  }
+  .subtitle {
+    font-family: var(--head);
+    font-style: italic;
+    font-weight: 700;
+    font-size: 11.5pt;
+    color: var(--wine);
+    margin-top: .8mm;
+    line-height: 1.2;
+  }
+  .contacts {
+    display: flex;
+    align-items: center;
+    gap: 1.6mm;
+    margin-top: 5mm;
+    font-size: 7.4pt;
+    white-space: nowrap;
+  }
+  .contacts svg { width: 3.3mm; height: 3.3mm; flex: none; fill: #222; }
+  .contacts .sep { color: var(--text); }
+  .contacts .grp { display: inline-flex; align-items: center; gap: 1.4mm; }
+
+  section { margin-top: 3.8mm; }
+  section.first { margin-top: 5.6mm; }
+  section + section { border-top: 1px solid var(--rule); padding-top: 4mm; margin-top: 3.8mm; }
+  h2 {
+    font-family: var(--head);
+    font-size: 12pt;
+    letter-spacing: .06em;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 2.6mm;
+    padding-left: .6mm;
+  }
+  h2 em { color: var(--wine); letter-spacing: .03em; }
+  section.first { padding-bottom: 0; }
+  .profil p { padding-left: .6mm; }
+  .profil { padding-bottom: 3.4mm; }
+
+  .item { margin-top: 2.2mm; }
+  .item:first-of-type { margin-top: 0; }
+  h3 { font-size: 8.4pt; font-weight: 400; color: #222; line-height: 1.35; }
+  h3 b { font-weight: 700; color: #000; }
+  h3 i { font-style: italic; color: #222; }
+  ul { list-style: disc outside; margin-left: 7.4mm; }
+  li { padding-left: 0; }
+  li::marker { color: #7a7a7a; font-size: 8pt; }
+
+  .skills { padding-top: 0; }
+  .skills .row { display: grid; grid-template-columns: 49mm 1fr; line-height: 1.37; color: #4a4a4a; }
+  .skills .row b { font-weight: 400; color: #111; }
+  .skills { margin-top: 3.8mm; }
+
+  footer .ref {
+    position: absolute;
+    left: 17mm; right: 17mm; bottom: 7.2mm;
+    display: flex; align-items: center; gap: 4mm;
+    font-size: 6.2pt; color: var(--navy);
+    justify-content: center;
+  }
+  footer .ref::before, footer .ref::after {
+    content: ""; flex: 1; height: 0; border-top: 1px solid #9a9a9a;
+  }
+  footer .ref::before { transform: rotate(-.35deg); }
+  footer .ref::after { transform: rotate(.35deg); }
+  footer .ref a { color: var(--wine); text-decoration: none; }
+  footer .version {
+    position: absolute; top: 14mm; right: 20.5mm;
+    font-style: italic; font-size: 7.6pt; color: #777;
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <div class="name">
+    <span>NOA RIBOTE--MORAL</span>
+    <a class="site" href="https://noaribote.fr">noaribote.fr</a>
+  </div>
+
+  <h1>DÉVELOPPEUR WEB FULL-STACK</h1>
+  <p class="subtitle">RECHERCHE ALTERNANCE - SEPTEMBRE 2027</p>
+
+  <div class="contacts">
+    <span class="grp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.300 0 .700-.2 1l-2.300 2.200z"/></svg>
+      <span>+33 6 11 27 02 26</span>
+    </span>
+    <span class="grp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v.5l-10 6.500L2 6.500V6a1 1 0 0 1 1-1zm19 4.200V18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V9.200l10 6.500 10-6.500z"/></svg>
+      <span class="sep">•</span>
+      <a href="mailto:noaribotemoral@gmail.com" style="text-decoration:none">noaribotemoral@gmail.com</a>
+    </span>
+    <span class="grp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm1.800 7.500V18h2.600v-7.500H5.800zM7.100 6.300a1.500 1.500 0 1 0 0 3 1.500 1.500 0 0 0 0-3zM10.200 10.500V18h2.600v-4c0-1.100.5-1.800 1.400-1.800.9 0 1.300.6 1.300 1.800V18h2.600v-4.500c0-2.100-1.100-3.200-2.800-3.200-1.100 0-1.800.5-2.200 1.100v-.9h-2.900z"/></svg>
+      <span class="sep">•</span>
+      <a class="u" href="https://linkedin.com/in/ribote-noa">linkedin.com/in/ribote-noa</a>
+    </span>
+    <span class="grp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.200 19.500c.5.100.7-.2.7-.5v-1.700c-2.800.6-3.400-1.300-3.400-1.300-.5-1.100-1.100-1.400-1.100-1.400-.9-.6.100-.6.100-.6 1 .1 1.500 1 1.500 1 .9 1.500 2.300 1.100 2.900.8.1-.7.4-1.100.6-1.300-2.200-.3-4.600-1.100-4.600-5 0-1.100.4-2 1-2.700-.1-.3-.4-1.300.1-2.700 0 0 .8-.3 2.700 1a9.400 9.400 0 0 1 5 0c1.900-1.300 2.700-1 2.700-1 .5 1.400.2 2.400.1 2.700.6.700 1 1.600 1 2.700 0 3.900-2.300 4.700-4.600 5 .4.300.7.900.7 1.800V21c0 .3.200.6.700.5A10 10 0 0 0 12 2z"/></svg>
+      <span class="sep">•</span>
+      <a class="u" href="https://github.com/noaribote">github.com/noaribote</a>
+    </span>
+  </div>
+
+  <section class="first profil">
+    <h2>PROFIL</h2>
+    <p>Développeur web pratiquant depuis l'âge de 12 ans. Recherche une alternance au rythme de 1 semaine en école, 2 semaines en entreprise pour septembre 2027. Je suis localisé à Valence, mon école à Lyon. Je peux me déplacer dans toute l’Auvergne-Rhône-Alpes. Je parle français (natif) et anglais niveau B2+.<br>
+    Visitez mon portfolio <a class="u" href="https://www.noaribote.fr">www.noaribote.fr</a> pour en voir plus.</p>
+  </section>
+
+  <section>
+    <h2>EXPÉRIENCES <em>PROFESSIONNELLES</em></h2>
+
+    <div class="item">
+      <h3><b>Lead Développeur web (Projet de formation)</b> <i>à l’Institut G4 de Oct. 2026 à aujourd’hui</i></h3>
+      <ul><li>Encadrement d’une équipe de 4 développeurs. Mise en pratique MVC et développement de tPlan, une application de gestion des tâches en Electron et JSON livré en 3 semaines.</li></ul>
+    </div>
+
+    <div class="item">
+      <h3><b>Chef de projet (Projet de formation)</b> <i>à l’IUT Valence de Sept. 2026 à Oct. 2026</i></h3>
+      <ul><li>Responsable d'une équipe de BUT Informatique : Planification, développement et déploiement d'une application de gestion de suivi en temps réel versionné sur GitLab via Git en TypeScript et en MariaDB.</li></ul>
+    </div>
+
+    <div class="item">
+      <h3><b>Développeur web</b> <i>à ALOUS FRANCE de Avr. 2026 à Déc. 2026</i></h3>
+      <ul><li>Fondateur d’une entreprise individuelle spécialisée dans la conception et le développement de sites web. Gestion de projets et développement de solutions web dans le cadre d’une activité annexe et non principale.</li></ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>PROJETS <em>TECHNIQUES</em></h2>
+
+    <div class="item">
+      <h3><b>ALOUS FRANCE -</b> <i>Site web entrepreneurial</i></h3>
+      <ul><li>Application web PHP et MySQL dynamique intégrant un générateur de devis automatisé en temps réel avec l’espace utilisateur. Plus de 100 devis générés en 3 mois. Visite sur <a class="u" href="https://www.alous.fr/">https://www.alous.fr/</a></li></ul>
+    </div>
+
+    <div class="item">
+      <h3><b>Noa_chid’s XMB -</b> <i>Site web populaire</i></h3>
+      <ul><li>Création en Node.js, site communautaire avec plus de 20 000 visites mensuelles et plus de 2 500 membres actifs provenant de l’international. Visite sur <a class="u" href="https://www.noachidxmb.xyz/">https://www.noachidxmb.xyz/</a></li></ul>
+    </div>
+
+    <div class="item">
+      <h3><b>CHMOD Calculator -</b> <i>Site web pédagogique</i></h3>
+      <ul><li>Site JavaScript open source utilisé par une soixantaine d’étudiants en BUT Informatique en formation sur un environnement Linux. Visite sur <a class="u" href="https://chmod-calculator.netlify.app/">https://chmod-calculator.netlify.app/</a></li></ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>FORMATIONS</h2>
+
+    <div class="item">
+      <h3><b>Bachelor - Développement web &amp; web mobile</b> <i>à l’Institut G4 de 2026 à 2028</i></h3>
+      <ul><li>Formation professionnalisante en développement web. Cursus en apprentissage.</li></ul>
+    </div>
+
+    <div class="item">
+      <h3><b>BAC - Général spécialisé NSI, LLCER AMC &amp; SES</b> <i>au LPO ALGOUD LAFFEMAS de 2023 à 2026</i></h3>
+      <ul><li>Cursus scolaire général et spécialisation en Numérique et sciences informatiques (NSI), Anglais Monde Contemporain (LLCER AMC) et Sciences Economiques et Sociales (SES).</li></ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>COMPÉTENCES TECHNIQUES</h2>
+    <div class="skills">
+      <div class="row"><b>Langages :</b> <span>PHP, JavaScript, TypeScript, Python, SQL, HTML5, CSS3</span></div>
+      <div class="row"><b>Frameworks et runtimes :</b> <span>Node.js, Electron, Symfony</span></div>
+      <div class="row"><b>Données :</b> <span>MySQL, MariaDB, PostgreSQL, SQLite, JSON, CSV</span></div>
+      <div class="row"><b>Versionnement :</b> <span>Git, Github, GitLab</span></div>
+      <div class="row"><b>Infrastructure :</b> <span>Apache, Cloudflare</span></div>
+      <div class="row"><b>Architecture et outils :</b> <span>Programmation orientée objet (POO), MVC, SEO, PowerShell, CLI, LLM, Tests</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="version">version du 01/12/2026</p>
+    <p class="ref">Recommandé par la CIRAM de Chabeuil (26) le 13/07/2026 – Référence : <a href="mailto:maryline@ciram.fr">maryline@ciram.fr</a></p>
+  </footer>
+
+</main>
+</body>
+</html>
