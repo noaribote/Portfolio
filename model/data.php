@@ -1,5 +1,5 @@
 ﻿<?php
-    $pdfCV = '25-11-26';
+    $pdfCV = '01-12-26';
 
     $levelsSKILLS = [
         '<i class="fa-solid fa-award level-base level-blue"></i>',
