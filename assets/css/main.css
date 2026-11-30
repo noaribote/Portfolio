@@ -804,10 +804,9 @@ main {
 }
 
 .skillsContent li {
-    display: inline-block;
     font: 11px var(--sans);
     margin: 5px 10px;
-}
+} .skillsContent li.noTech { display: inline-block; }
 
 .level-base   { margin-right: 4px; }
 .level-blue   { color: var(--blue); }

@@ -220,7 +220,7 @@
                         echo '<div><span>'.htmlspecialchars($main, ENT_QUOTES, 'UTF-8').'</span><h2>Compétences personnelles</h2><ul>';
                         foreach ($Skills as $skill) {
                             $compteurSkills++;
-                            echo '<li>'.htmlspecialchars($skill, ENT_QUOTES, 'UTF-8').'</li>';
+                            echo '<li class="noTech">'.htmlspecialchars($skill, ENT_QUOTES, 'UTF-8').'</li>';
                         }
                         echo '</ul></div>';
                     ?>
@@ -238,6 +238,9 @@
                             $compteurSkills++;
                             $main = sprintf('%02d', $compteurSkills);
                             echo '<div><span>'.htmlspecialchars($main, ENT_QUOTES, 'UTF-8').'</span><h2>'.htmlspecialchars($skill, ENT_QUOTES, 'UTF-8').'</h2><ul>';
+                            usort($skillstech, function ($a, $b) {
+                                return (int) $a['level'] <=> (int) $b['level'];
+                            });
                             foreach ($skillstech as $skills) {
                                 $level = isset($levelsSKILLS[$skills["level"]]) ? $levelsSKILLS[$skills["level"]] : '';
                                 echo '<li>'.$level.htmlspecialchars($skills["name"], ENT_QUOTES, 'UTF-8').'</li>';
