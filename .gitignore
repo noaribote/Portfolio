@@ -1,6 +1,9 @@
 public/ascensionz
+
 public/downloads/*
-!public/downloads/cv.html
+!public/downloads/assets/
+!public/downloads/views/
+
 public/outdated
 test/
 TODO.txt

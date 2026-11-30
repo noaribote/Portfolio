@@ -7,124 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --navy: #294668;
-    --wine: #80394a;
-    --text: #555555;
-    --ink: #111;
-    --rule: #c3c6cb;
-    --body: "Montserrat", "Segoe UI", Arial, sans-serif;
-    --head: Arial, "Helvetica Neue", Helvetica, sans-serif;
-  }
-  @page { size: A4; margin: 0; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { background: #d9dbe0; }
-  body {
-    font-family: var(--body);
-    font-size: 8.2pt;
-    line-height: 1.4;
-    color: var(--text);
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-  .page {
-    position: relative;
-    width: 210mm;
-    height: 297mm;
-    margin: 10mm auto;
-    padding: 14mm 20.5mm 0 20mm;
-    background: #fff;
-    overflow: hidden;
-    box-shadow: 0 2px 14px rgba(0,0,0,.25);
-  }
-  @media print {
-    html { background: none; }
-    .page { margin: 0; box-shadow: none; }
-  }
-  a { color: inherit; }
-  .u { text-decoration: underline; text-underline-offset: 1px; }
-
-  .name { display: flex; align-items: baseline; gap: 2.5mm; font-size: 10.5pt; color: #1c1c1c; line-height: 1.2; }
-  .name .site { font-size: 7.5pt; color: var(--text); text-decoration: none; }
-  h1 {
-    font-family: var(--head);
-    font-size: 18.5pt;
-    line-height: 1.1;
-    color: var(--navy);
-    margin-top: 4.2mm;
-    letter-spacing: .005em;
-  }
-  .subtitle {
-    font-family: var(--head);
-    font-style: italic;
-    font-weight: 700;
-    font-size: 11.5pt;
-    color: var(--wine);
-    margin-top: .8mm;
-    line-height: 1.2;
-  }
-  .contacts {
-    display: flex;
-    align-items: center;
-    gap: 1.6mm;
-    margin-top: 5mm;
-    font-size: 7.4pt;
-    white-space: nowrap;
-  }
-  .contacts svg { width: 3.3mm; height: 3.3mm; flex: none; fill: #222; }
-  .contacts .sep { color: var(--text); }
-  .contacts .grp { display: inline-flex; align-items: center; gap: 1.4mm; }
-
-  section { margin-top: 3.8mm; }
-  section.first { margin-top: 5.6mm; }
-  section + section { border-top: 1px solid var(--rule); padding-top: 4mm; margin-top: 3.8mm; }
-  h2 {
-    font-family: var(--head);
-    font-size: 12pt;
-    letter-spacing: .06em;
-    color: var(--navy);
-    line-height: 1.2;
-    margin-bottom: 2.6mm;
-    padding-left: .6mm;
-  }
-  h2 em { color: var(--wine); letter-spacing: .03em; }
-  section.first { padding-bottom: 0; }
-  .profil p { padding-left: .6mm; }
-  .profil { padding-bottom: 3.4mm; }
-
-  .item { margin-top: 2.2mm; }
-  .item:first-of-type { margin-top: 0; }
-  h3 { font-size: 8.4pt; font-weight: 400; color: #222; line-height: 1.35; }
-  h3 b { font-weight: 700; color: #000; }
-  h3 i { font-style: italic; color: #222; }
-  ul { list-style: disc outside; margin-left: 7.4mm; }
-  li { padding-left: 0; }
-  li::marker { color: #7a7a7a; font-size: 8pt; }
-
-  .skills { padding-top: 0; }
-  .skills .row { display: grid; grid-template-columns: 49mm 1fr; line-height: 1.37; color: #4a4a4a; }
-  .skills .row b { font-weight: 400; color: #111; }
-  .skills { margin-top: 3.8mm; }
-
-  footer .ref {
-    position: absolute;
-    left: 17mm; right: 17mm; bottom: 7.2mm;
-    display: flex; align-items: center; gap: 4mm;
-    font-size: 6.2pt; color: var(--navy);
-    justify-content: center;
-  }
-  footer .ref::before, footer .ref::after {
-    content: ""; flex: 1; height: 0; border-top: 1px solid #9a9a9a;
-  }
-  footer .ref::before { transform: rotate(-.35deg); }
-  footer .ref::after { transform: rotate(.35deg); }
-  footer .ref a { color: var(--wine); text-decoration: none; }
-  footer .version {
-    position: absolute; top: 14mm; right: 20.5mm;
-    font-style: italic; font-size: 7.6pt; color: #777;
-  }
-</style>
+<link rel="stylesheet" href="../../assets/css/style.css">
 </head>
 <body>
 <main class="page">
@@ -135,7 +18,7 @@
   </div>
 
   <h1>DÉVELOPPEUR WEB FULL-STACK</h1>
-  <p class="subtitle">RECHERCHE ALTERNANCE - SEPTEMBRE 2027</p>
+  <p class="subtitle">RECHERCHE ALTERNANCE - DISPONIBLE IMMÉDIATEMENT</p>
 
   <div class="contacts">
     <span class="grp">
@@ -161,7 +44,7 @@
 
   <section class="first profil">
     <h2>PROFIL</h2>
-    <p>Développeur web pratiquant depuis l'âge de 12 ans. Recherche une alternance au rythme de 1 semaine en école, 2 semaines en entreprise pour septembre 2027. Je suis localisé à Valence, mon école à Lyon. Je peux me déplacer dans toute l’Auvergne-Rhône-Alpes. Je parle français (natif) et anglais niveau B2+.<br>
+    <p>Développeur web pratiquant depuis l'âge de 12 ans. Recherche une alternance au rythme de 1 semaine en école, 2 semaines en entreprise pour commencer dans l'immédiat. Je suis localisé à Valence, mon école à Lyon. Je peux me déplacer dans toute l’Auvergne-Rhône-Alpes. Je parle français (natif) et anglais niveau B2+.<br>
     Visitez mon portfolio <a class="u" href="https://www.noaribote.fr">www.noaribote.fr</a> pour en voir plus.</p>
   </section>
 
@@ -170,7 +53,7 @@
 
     <div class="item">
       <h3><b>Lead Développeur web (Projet de formation)</b> <i>à l’Institut G4 de Oct. 2026 à aujourd’hui</i></h3>
-      <ul><li>Encadrement d’une équipe de 4 développeurs. Mise en pratique MVC et développement de tPlan, une application de gestion des tâches en Electron et JSON livré en 3 semaines.</li></ul>
+      <ul><li>Encadrement d’une équipe de 4 développeurs. Mise en pratique MVC et développement de tPlan, une application de gestion des tâches en Electron et JSON livré en 2 semaines.</li></ul>
     </div>
 
     <div class="item">
@@ -179,7 +62,7 @@
     </div>
 
     <div class="item">
-      <h3><b>Développeur web</b> <i>à ALOUS FRANCE de Avr. 2026 à Déc. 2026</i></h3>
+      <h3><b>Développeur web</b> <i>chez ALOUS FRANCE de Avr. 2026 à Déc. 2026</i></h3>
       <ul><li>Fondateur d’une entreprise individuelle spécialisée dans la conception et le développement de sites web. Gestion de projets et développement de solutions web dans le cadre d’une activité annexe et non principale.</li></ul>
     </div>
   </section>
