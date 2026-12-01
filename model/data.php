@@ -158,9 +158,9 @@
     ];
     $jobs = [
         // ["nom du poste", "nom de l'image .webp", "nom de l'entreprise", "type de poste", "description", "date", "lieu"],
-        ["Développeur web", "ALOUSFRANCE", "ALOUS FRANCE", "Indépendant", "Micro-entreprise basée sur la conception de sites web, activité annexe et non principale, informations sur www.alous.fr", "avr. 2026 - aujourd'hui", "A distance"],
-        ["Projet de formation - Lead Développeur web", "G4", "Institut G4", "Titre nominatif", "Encadrement d’une équipe de 4 développeurs. Mise en pratique MVC et contribution majeure dans le développement de tPlan, une application de gestion des tâches.", "oct. 2026 - aujourd'hui", "Lyon (69009)"],
-        ["Chef de projet", "UGA-dark", "IUT Valence", "Stage", "Responsable d'une équipe de BUT Informatique : Plan, Développement et Déploiement d'une application de gestion de suivi en temps réel.", "sept. 2026", "Valence (26000)"]
+        ["Lead Développeur web (Projet de formation)", "G4", "Institut G4", "Titre nominatif", "Encadrement d’une équipe de 4 développeurs. Mise en pratique MVC et contribution majeure dans le développement de tPlan, une application de gestion des tâches.", "oct. 2026 - aujourd'hui", "Lyon (69009)"],
+        ["Développeur web", "ALOUSFRANCE", "ALOUS FRANCE", "Indépendant", "Micro-entreprise basée sur la conception de sites web, activité annexe et non principale, informations sur www.alous.fr", "avr. 2026 - déc. 2026", "A distance"],
+        ["Chef de projet (Projet de formation)", "UGA-dark", "IUT Valence", "Stage", "Responsable d'une équipe de BUT Informatique : Plan, Développement et Déploiement d'une application de gestion de suivi en temps réel.", "sept. 2026", "Valence (26000)"]
     ];
     $autreJobs = [
         ["Ouvrier bois", "CI", "CIRAM", "Ouvrier bois", "Reprise des travaux de 2024 avec davantage de responsabilités.", "juil. 2026", "Chabeuil (26120)"],
