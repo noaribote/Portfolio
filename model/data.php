@@ -50,6 +50,9 @@
             ["name" => "Responsive / Mobile-first", "level" => 0],
             ["name" => "Asynchrone", "level" => 0],
             ["name" => "Injection SQL", "level" => 0],
+            ["name" => "Tableau de Karnaugh", "level" => 1],
+            ["name" => "Algèbre de Boole", "level" => 0],
+            ["name" => "Portes logiques", "level" => 1],
         ],
         "Langages" => [
             ["name" => "JavaScript", "level" => 0],
@@ -174,6 +177,7 @@
             ["name" => "LibreOffice", "level" => 0],
             ["name" => "Microsoft 365", "level" => 1],
             ["name" => "Trello", "level" => 1],
+            ["name" => "Diagramme de Gantt", "level" => 0],
         ],
     ];
     $jobs = [
