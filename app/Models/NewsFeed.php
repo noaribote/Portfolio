@@ -8,15 +8,40 @@ final class NewsFeed
 {
     public static function articles(): array
     {
-        $script = ROOT_PATH . '/scripts/news_feed.py';
-        if (!is_file($script) || !function_exists('shell_exec')) {
-            return [];
+        $cache = DATA_PATH . '/cache/news.json';
+        $cacheData = self::readCache($cache);
+        $fetchedAt = (int) ($cacheData['fetched_at'] ?? 0);
+
+        if ($fetchedAt < time() - 8 * 60 * 60) {
+            self::refreshIfNeeded();
+            $cacheData = self::readCache($cache) ?? $cacheData;
         }
 
-        $python = getenv('PYTHON_BINARY') ?: (PHP_OS_FAMILY === 'Windows' ? 'python' : 'python3');
-        $command = escapeshellarg($python) . ' -X utf8 ' . escapeshellarg($script) . ' 2>&1';
-        $output = shell_exec($command);
-        $articles = is_string($output) ? json_decode($output, true) : null;
-        return is_array($articles) ? $articles : [];
+        return is_array($cacheData['articles'] ?? null) ? $cacheData['articles'] : [];
+    }
+
+    private static function readCache(string $cache): ?array
+    {
+        if (!is_file($cache) || !is_readable($cache)) {
+            return null;
+        }
+
+        $cacheData = json_decode((string) file_get_contents($cache), true);
+        return is_array($cacheData) ? $cacheData : null;
+    }
+
+    private static function refreshIfNeeded(): void
+    {
+        if (!function_exists('exec')) {
+            return;
+        }
+
+        $refreshScript = ROOT_PATH . '/scripts/refresh_news.php';
+        if (!is_file($refreshScript)) {
+            return;
+        }
+
+        $command = escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($refreshScript) . ' 2>&1';
+        exec($command, $output, $exitCode);
     }
 }

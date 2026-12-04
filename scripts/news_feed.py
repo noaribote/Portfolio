@@ -21,8 +21,8 @@ KEYWORDS = re.compile(
     r"sql|nosql|backend|frontend|javascript|python|php|linux|open source)\b",
     re.IGNORECASE,
 )
-CACHE = Path(__file__).resolve().parents[2] / "data" / "cache" / "news.json"
-CACHE_TTL = 15 * 60
+CACHE = Path(__file__).resolve().parents[1] / "data" / "cache" / "news.json"
+CACHE_TTL = 8 * 60 * 60
 MAX_AGE = 30 * 24 * 60 * 60
 MAX_ITEMS = 60
 
@@ -107,13 +107,14 @@ def main() -> None:
     if articles:
         unique = {article["url"]: article for article in articles}
         articles = sorted(unique.values(), key=lambda article: article["timestamp"], reverse=True)[:MAX_ITEMS]
-        try:
-            CACHE.parent.mkdir(parents=True, exist_ok=True)
-            CACHE.write_text(json.dumps({"fetched_at": time.time(), "articles": articles}, ensure_ascii=False), encoding="utf-8")
-        except OSError:
-            pass
     elif cached:
         articles = cached
+
+    try:
+        CACHE.parent.mkdir(parents=True, exist_ok=True)
+        CACHE.write_text(json.dumps({"fetched_at": time.time(), "articles": articles}, ensure_ascii=False), encoding="utf-8")
+    except OSError:
+        pass
 
     print(json.dumps(articles, ensure_ascii=False))
 
