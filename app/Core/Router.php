@@ -16,18 +16,18 @@ final class Router
         parse_str((string) parse_url($uri, PHP_URL_QUERY), $query);
         if (preg_match('~^/api/github/repositories/([A-Za-z0-9_.-]+)$~', $path, $matches)) {
             if ($method !== 'GET') {
-                http_response_code(405);
+                header('Location: /error/405.html', true, 302);
                 return;
             }
             (new GitHubController())->repository($matches[1], (string) ($query['username'] ?? 'noaribote'));
             return;
         }
         if ($method !== 'GET') {
-            http_response_code(405);
+            header('Location: /error/405.html', true, 302);
             return;
         }
         if (!in_array($path, ['/', '/index', '/index.php'], true)) {
-            http_response_code(404);
+            header('Location: /error/404.html', true, 302);
             return;
         }
         (new HomeController())->index(($query['display'] ?? null) === 'mentions');

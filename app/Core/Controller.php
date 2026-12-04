@@ -10,7 +10,7 @@ abstract class Controller
     {
         $viewFile = VIEW_PATH . '/' . $view . '.php';
         if (!is_file($viewFile)) {
-            http_response_code(404);
+            header('Location: /error/404.html', true, 302);
             return;
         }
         require $viewFile;
