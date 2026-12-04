@@ -10,11 +10,14 @@
     <link rel="icon" type="image/x-icon" href="/assets/images/logo.ico">
     <link rel="icon" href="/assets/favicon.ico">
     <link rel="stylesheet" href="/css/base.css">
+    <?php if ($data['showBlog'] ?? false): ?>
+        <link rel="stylesheet" href="/css/components/blog.css">
+    <?php endif; ?>
     <?php if (date('d') === '31' && date('m') === '10' && !$data['showMentions']): ?>
         <link rel="stylesheet" href="/css/components/halloween.css">
     <?php endif; ?>
 </head>
-<body class="<?= $data['showMentions'] ? 'mentions-open' : '' ?>">
+<body class="<?= $data['showMentions'] ? 'mentions-open' : (($data['showBlog'] ?? false) ? 'blog-open' : '') ?>">
 <?= $data['content'] ?>
 <script type="module" src="/js/app.js"></script>
 </body>

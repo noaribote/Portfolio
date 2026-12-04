@@ -40,6 +40,7 @@ Ce portfolio présente mon parcours, mes compétences, mes projets et mes centre
 - Compétences, parcours professionnel et scolaire, avec filtres.
 - Navigation adaptée aux écrans mobiles.
 - Page de mentions légales (`?display=mentions`).
+- Veille technologique sur les articles RSS du Journal du Hacker et de Developpez.com (`?display=blog`), filtrée par thèmes et triée par date.
 - Animation 3D temporaire pour les évennements.
 - Route JSON pour récupérer les informations publiques d’un dépôt GitHub.
 
@@ -64,6 +65,7 @@ Les lecteurs musicaux sont intégrés depuis Spotify. L’API GitHub est disponi
 
 - PHP 8 ou plus récent (le code utilise notamment les fonctions `str_starts_with` et les types stricts).
 - Un navigateur récent.
+- Python 3 (pour récupérer et mettre en cache les flux RSS de la page de veille).
 - Une connexion Internet pour les ressources tierces (Spotify, Font Awesome et API GitHub).
 
 ### Lancer en local
@@ -76,6 +78,16 @@ php -S localhost:8000 -t public
 
 Ouvrez <http://localhost:8000>. Les mentions légales sont accessibles à <http://localhost:8000/?display=mentions>.
 
+### Actualisation de la veille RSS
+
+Le blog lit un cache local valable 8 heures : les visites du site ne contactent pas les flux RSS. Pour initialiser le cache, lancez une fois depuis la racine du projet :
+
+```sh
+php scripts/refresh_news.php
+```
+
+Sur le serveur, planifiez cette commande avec le cron système toutes les 8 heures (par exemple `0 */8 * * *`). Le script PHP vérifie lui-même l’âge du cache et utilise un verrou pour ignorer les exécutions concurrentes. Python 3 doit être installé. La variable d’environnement `PYTHON_BINARY` permet de préciser son exécutable si nécessaire.
+
 Le serveur intégré de PHP n’applique pas le fichier `public/.htaccess`. Utilisez Apache avec `mod_rewrite` pour vérifier la réécriture, les redirections HTTPS et les pages d’erreur configurées pour la production.
 
 ### Route GitHub
@@ -84,7 +96,7 @@ Le serveur intégré de PHP n’applique pas le fichier `public/.htaccess`. Util
 GET /api/github/repositories/{repository}?username={owner}
 ```
 
-`username` est facultatif et vaut `noaribote` par défaut. La route appelle l’API publique GitHub ; un `GITHUB_TOKEN` peut être fourni dans l’environnement pour l’authentification. En cas d’échec amont, la route répond avec une erreur JSON et le statut 502.
+`username` est facultatif et vaut `noaribote` par défaut. La route appelle l’API publique GitHub : un `GITHUB_TOKEN` peut être fourni dans l’environnement pour l’authentification. En cas d’échec amont, la route répond avec une erreur JSON et le statut 502.
 
 ## Utilisation
 
@@ -101,11 +113,15 @@ La configuration des chemins est dans `config/config.php`. Les contrôleurs coor
 │   └── config.php                    # Constantes de chemins
 ├── data/
 |   ├── .htaccess                     # Accès direct interdit
+│   ├── cache/                        # Cache RSS généré (news.json)
 │   ├── experience.php                # Parcours professionnel et scolaire
 │   ├── media.php                     # Médias et sélections
 │   ├── projects.php                  # Projets
 │   ├── settings.php                  # Présentation et réglages de contenu
 │   └── skills.php                    # Compétences
+├── scripts/
+│   ├── news_feed.py                  # Récupération, filtrage et cache des flux RSS
+│   └── refresh_news.php              # Actualisation CLI conditionnelle du cache RSS
 ├── app/
 |   ├── .htaccess                     # Accès direct interdit
 │   ├── Core/
@@ -117,8 +133,10 @@ La configuration des chemins est dans `config/config.php`. Les contrôleurs coor
 │   │   └── HomeController.php        # Accueil et mentions
 │   ├── Models/
 │   │   ├── GitHubApi.php             # Appel à l’API GitHub
+│   │   ├── NewsFeed.php              # Chargement des articles de la veille
 │   │   └── Portfolio.php             # Assemblage des données du portfolio
 │   └── Views/
+│       ├── blog/                     # Veille technologique (?display=blog)
 │       ├── home/                     # Page d’accueil
 │       ├── mentions/                 # Mentions légales
 │       ├── partials/                 # Description et conteneur Halloween
@@ -127,7 +145,9 @@ La configuration des chemins est dans `config/config.php`. Les contrôleurs coor
 │   ├── index.php                     # Contrôleur frontal et autoloader
 │   ├── .htaccess                     # Réécritures, HTTPS et pages d’erreur Apache
 │   ├── assets/                       # Images, logos et modèle 3D
-│   ├── css/                          # Styles de base et composants
+│   ├── css/
+│   │   ├── base.css                  # Styles communs
+│   │   └── components/               # Composants CSS, dont blog.css
 │   ├── downloads/                    # CV et styles associés
 │   ├── error/                        # Pages d’erreur statiques
 │   ├── js/

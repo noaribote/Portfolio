@@ -6,13 +6,16 @@ namespace App\Controllers;
 
 use App\Core\Controller;
 use App\Models\Portfolio;
+use App\Models\NewsFeed;
 
 final class HomeController extends Controller
 {
-    public function index(bool $showMentions): void
+    public function index(bool $showMentions, bool $showBlog = false): void
     {
         $data = Portfolio::all();
         $data['showMentions'] = $showMentions;
+        $data['showBlog'] = $showBlog;
+        $data['blogArticles'] = $showBlog ? NewsFeed::articles() : [];
         ob_start();
         $this->render('home/index', $data);
         $data['content'] = (string) ob_get_clean();

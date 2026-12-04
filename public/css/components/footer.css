@@ -101,11 +101,18 @@ footer #footerLEFT p { color: var(--line); font: 11px var(--mono); line-height: 
     cursor: pointer;
     color: #fff;
     transform: scale(1.1);
-}
+} #footerRIGHT a:not(.notd, .bannerPositionInstagram):hover .description-blog { color: #fff; }
 
 a span {
     position: absolute;
     right: 0;
+}
+
+.description-blog {
+    background: none;
+    text-decoration: none;
+    color: var(--papierFonce);
+    font: 16px var(--serif);
 }
 
 #footerRIGHT i {
