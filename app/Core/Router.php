@@ -30,6 +30,9 @@ final class Router
             header('Location: /error/404.html', true, 302);
             return;
         }
-        (new HomeController())->index(($query['display'] ?? null) === 'mentions');
+        (new HomeController())->index(
+            ($query['display'] ?? null) === 'mentions',
+            ($query['display'] ?? null) === 'blog'
+        );
     }
 }

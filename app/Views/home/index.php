@@ -2,6 +2,8 @@
         <div class="MentionsContent FlexCenter">
             <?php require VIEW_PATH . '/mentions/index.php'; ?>
         </div>
+    <?php elseif ($data['showBlog'] ?? false): ?>
+        <?php require VIEW_PATH . '/blog/index.php'; ?>
     <?php else: ?>
     <?php
         if (date('d') === '31' && date('m') === '10') {

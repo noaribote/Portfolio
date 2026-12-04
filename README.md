@@ -40,6 +40,7 @@ Ce portfolio présente mon parcours, mes compétences, mes projets et mes centre
 - Compétences, parcours professionnel et scolaire, avec filtres.
 - Navigation adaptée aux écrans mobiles.
 - Page de mentions légales (`?display=mentions`).
+- Veille technologique sur les articles RSS du Journal du Hacker et de Developpez.com (`?display=blog`), filtrée par thèmes et triée par date.
 - Animation 3D temporaire pour les évennements.
 - Route JSON pour récupérer les informations publiques d’un dépôt GitHub.
 
@@ -64,6 +65,7 @@ Les lecteurs musicaux sont intégrés depuis Spotify. L’API GitHub est disponi
 
 - PHP 8 ou plus récent (le code utilise notamment les fonctions `str_starts_with` et les types stricts).
 - Un navigateur récent.
+- Python 3 (pour récupérer et mettre en cache les flux RSS de la page de veille).
 - Une connexion Internet pour les ressources tierces (Spotify, Font Awesome et API GitHub).
 
 ### Lancer en local
@@ -106,6 +108,8 @@ La configuration des chemins est dans `config/config.php`. Les contrôleurs coor
 │   ├── projects.php                  # Projets
 │   ├── settings.php                  # Présentation et réglages de contenu
 │   └── skills.php                    # Compétences
+├── scripts/
+│   └── news_feed.py                  # Récupération, filtrage et cache des flux RSS
 ├── app/
 |   ├── .htaccess                     # Accès direct interdit
 │   ├── Core/
@@ -117,8 +121,10 @@ La configuration des chemins est dans `config/config.php`. Les contrôleurs coor
 │   │   └── HomeController.php        # Accueil et mentions
 │   ├── Models/
 │   │   ├── GitHubApi.php             # Appel à l’API GitHub
+│   │   ├── NewsFeed.php              # Chargement des articles de la veille
 │   │   └── Portfolio.php             # Assemblage des données du portfolio
 │   └── Views/
+│       ├── blog/                     # Veille technologique (?display=blog)
 │       ├── home/                     # Page d’accueil
 │       ├── mentions/                 # Mentions légales
 │       ├── partials/                 # Description et conteneur Halloween
@@ -127,7 +133,9 @@ La configuration des chemins est dans `config/config.php`. Les contrôleurs coor
 │   ├── index.php                     # Contrôleur frontal et autoloader
 │   ├── .htaccess                     # Réécritures, HTTPS et pages d’erreur Apache
 │   ├── assets/                       # Images, logos et modèle 3D
-│   ├── css/                          # Styles de base et composants
+│   ├── css/
+│   │   ├── base.css                  # Styles communs
+│   │   └── components/               # Composants CSS, dont blog.css
 │   ├── downloads/                    # CV et styles associés
 │   ├── error/                        # Pages d’erreur statiques
 │   ├── js/
