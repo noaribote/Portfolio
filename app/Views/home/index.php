@@ -37,7 +37,7 @@
                 <p><?php require VIEW_PATH . '/partials/description.php' ?></p>
                 <div class="position-div">
                     <button class="speceBTN nav-project">Découvrir mes projets&nbsp;↗</button>
-                    <a class="speceBTN-second" href="/downloads/RIBOTE--MORAL_Noa_CV_<?= htmlspecialchars($data['pdfCV'], ENT_QUOTES, 'UTF-8') ?>.pdf" download>Consulter mon CV</a>
+                    <a class="speceBTN-second" href="/downloads/RIBOTE--MORAL_Noa_CV_<?= htmlspecialchars($data['pdfCV'], ENT_QUOTES, 'UTF-8') ?>.pdf" download>Consulter&nbsp;mon&nbsp;CV</a>
                 </div>
             </div>
             <div class="contentRIGHT FlexCenter">

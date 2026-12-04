@@ -57,8 +57,9 @@ main {
     color: var(--muted);
     padding: 10px 0;
     margin: 0 20px;
-    font-size: 12px;
+    font-size: 11.5px;
     background: transparent;
+    text-decoration: none;
     border: none;
     border-bottom: 1px solid var(--muted);
 } .contentLEFT .speceBTN-second:hover {

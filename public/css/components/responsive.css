@@ -242,7 +242,7 @@
         border-bottom: 1px solid var(--line);
         padding-bottom: 20px;
     }
-    .position-div button {
+    .position-div button, .speceBTN-second {
         font-size: 20px !important;
     }
     .modalView {
@@ -291,6 +291,14 @@
     }
     .grosseGui {
         top: 70px !important;
+    }
+}
+
+@media screen and (max-width: 787px) {
+    .speceBTN-second {
+        display: block;
+        width: min-content;
+        margin: 4px 20px !important;
     }
 }
 
@@ -347,6 +355,8 @@
     .paths-description, .paths-place { margin-left: 0; }
     .skillsContent h2 { font-size: 3vw !important; }
     .spotyMovies > .responsiveMovies { width: 88% !important; }
+
+    .speceBTN-second { display: inline !important; }
 }
 
 @media screen and (max-width: 695px) {
@@ -471,6 +481,10 @@
 
     .spotyMovies .rightCenter { gap: 12px !important; }
 
+}
+
+@media screen and (max-width: 537px) {
+    .speceBTN-second { display: block !important; }
 }
 
 @media screen and (max-width: 530px) {
