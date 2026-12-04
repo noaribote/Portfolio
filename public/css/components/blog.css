@@ -1,3 +1,5 @@
+@import url('responsive.css');
+
 .blog-open {
     min-height: 100vh;
     height: auto;
@@ -211,57 +213,4 @@
     margin-top: 30px;
     color: var(--muted);
     font: 10px/1.7 var(--mono);
-}
-
-@media (max-width: 900px) {
-    .blog-header {
-        height: auto;
-        min-height: 82px;
-    }
-
-    .blog-nav {
-        gap: 10px;
-    }
-
-    .blog-brand {
-        gap: 8px;
-        font-size: 11px;
-    }
-
-    .blog-brand img {
-        width: 34px;
-        height: 34px;
-    }
-
-    .blog-brand small {
-        font-size: 9px;
-    }
-
-    .blog-back {
-        max-width: 48%;
-        padding: 9px 10px;
-        text-align: center;
-        line-height: 1.35;
-    }
-
-    .blog-content {
-        padding-top: 54px;
-    }
-
-    .blog-grid {
-        grid-template-columns: 1fr;
-        margin-top: 36px;
-    }
-
-    .blog-card {
-        padding: 22px;
-    }
-
-    .blog-meta {
-        flex-wrap: wrap;
-    }
-
-    .blog-content > h1 {
-        letter-spacing: -1.5px;
-    }
 }

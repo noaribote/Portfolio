@@ -275,6 +275,43 @@
 @media (max-width: 900px) {
     .movie-carousel, .movie-pagination { width: 55%; }
     .movie-viewport { left: 36px; right: 36px; }
+
+    .blog-header {
+        height: auto !important;
+        min-height: 82px;
+    }
+
+    .blog-nav { gap: 10px !important; }
+
+    .blog-brand {
+        gap: 8px !important;
+        font-size: 11px !important;
+    }
+
+    .blog-brand img {
+        width: 34px !important;
+        height: 34px !important;
+    }
+
+    .blog-brand small { font-size: 9px !important; }
+
+    .blog-back {
+        max-width: 48%;
+        padding: 9px 10px !important;
+        text-align: center;
+        line-height: 1.35;
+    }
+
+    .blog-content { padding-top: 54px !important; }
+
+    .blog-grid {
+        grid-template-columns: 1fr !important;
+        margin-top: 36px !important;
+    }
+
+    .blog-card { padding: 22px !important; }
+    .blog-meta { flex-wrap: wrap; }
+    .blog-content > h1 { letter-spacing: -1.5px !important; }
 }
 
 @media screen and (max-width: 850px) {

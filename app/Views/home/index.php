@@ -313,6 +313,7 @@
                     <a href="https://www.instagram.com/noaribote" target="_blank" class="bannerPositionInstagram"></a>
                     <a href="https://www.linkedin.com/in/ribote-noa" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i></a>
                     <a href="https://github.com/noaribote" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
+                    <a href="index?display=blog" target="_self"><i class="fa-solid fa-newspaper"></i><mark class="description-blog">&nbsp;Le&nbsp;Blog</mark></a>
                 </div>
             </div>
         </section>
