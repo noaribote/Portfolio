@@ -159,7 +159,6 @@ La configuration des chemins est dans `config/config.php`. Les contrôleurs coor
 │   │   └── views/                    # Rendu et hooks DOM
 │   ├── robots.txt
 │   └── sitemap.xml
-├── AGENTS.md                         # Instructions de maintenance du dépôt
 ├── LICENSE
 └── README.md
 ```
