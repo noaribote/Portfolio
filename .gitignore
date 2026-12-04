@@ -1,10 +1,9 @@
-public/ascensionz
+public/public/
 
 public/downloads/*
 !public/downloads/assets/
 !public/downloads/views/
 
-public/outdated
 test/
 TODO.txt
 TODO.md

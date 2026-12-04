@@ -1,0 +1,68 @@
+@import url('components/animations.css');
+@import url('components/responsive.css');
+@import url('components/navigation.css');
+@import url('components/main.css');
+@import url('components/footer.css');
+@import url('components/mentions.css');
+
+:root {
+  --papierClair: #f5f4f0;
+  --papierFonce: #eeede8;
+  --darkBlue: #202d43;
+  --blue: #294668;
+  --bordeaux: #80394a;
+  --text: #656f78;
+  --muted: #737c83;
+  --line: #d8d8d2;
+  --serif: "Playfair Display", Georgia,serif;
+  --sans: "DM Sans", Arial,sans-serif;
+  --mono: "DM Mono", monospace;
+}
+
+::-webkit-scrollbar-button { display: none; }
+::-webkit-scrollbar {
+    width: 5px;
+}::-webkit-scrollbar-thumb {
+    background: var(--line);
+}::-webkit-scrollbar-thumb:hover {
+    background: var(--papierClair);
+}::-webkit-scrollbar-track { background: var(--papierFonce); }
+
+::selection {
+    background: var(--bordeaux);
+    color: white;
+}
+
+* { padding: 0; margin: 0; }
+
+body {
+    height: 100vh;
+    color: var(--text);
+    background: var(--papierClair);
+    overflow-y: auto;
+    overflow-x: hidden;
+    font-family: var(--sans);
+    letter-spacing: 0.6px;
+} .FlexCenter, .FlexCenter2 { display: flex; align-items: center; justify-content: center; }.FlexCenter { flex-direction: column }
+.limited { width: 60%; height: 100%; }
+
+h1 {
+    font-weight: 500;
+    font-family: var(--serif);
+    font: clamp(62px,7.25vw,100px)/.98 var(--serif);
+    font-size: 60px;
+    letter-spacing: -2.5px;
+    color: var(--darkBlue);
+} h1 em {
+    font-weight: 500px;
+    color: var(--bordeaux);
+}
+
+mark#monoM {
+    background: none;
+    color: var(--darkBlue);
+}
+
+img, iframe {
+    user-select: none;
+}

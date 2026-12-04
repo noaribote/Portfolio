@@ -1,15 +1,16 @@
-<div align="center">
+﻿<div align="center">
 
 # 🌐 Portfolio de Noa Ribote
 
 **Portfolio personnel présentant mes projets, compétences, centres d’intérêt et parcours.**
 
-![PHP](https://img.shields.io/badge/PHP-site%20dynamique-777BB4)
+![PHP](https://img.shields.io/badge/PHP-8%2B-777BB4)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES%20modules-F7DF1E)
 ![Statut](https://img.shields.io/badge/statut-en%20ligne-brightgreen)
 
 [Voir le portfolio](https://www.noaribote.fr) · [Code source](https://github.com/noaribote/Portfolio) · [Me contacter](mailto:noaribotemoral@gmail.com)
 
-![Capture](public/siteweb.png)
+![Capture](public/assets/siteweb.png)
 
 </div>
 
@@ -29,116 +30,127 @@
 
 ## Pourquoi ce projet ?
 
-Ce portfolio me permet de présenter mon parcours, mes compétences et les projets
-que j’ai réalisés dans un même espace, et de donner un aperçu de ma personnalité
-et de mes centres d’intérêt.
+Ce portfolio présente mon parcours, mes compétences, mes projets et mes centres d’intérêt dans un même espace.
 
 ## Fonctionnalités
 
-- Présentation personnelle et accès au CV.
-- Intégration de sélections musicales Spotify et carrousel de films et séries favoris.
-- Galerie de projets avec liens vers leurs pages ou dépôts et affichage progressif.
-- Présentation des compétences et du parcours professionnel et scolaire, avec filtres.
-- Navigation fluide et menu adapté aux écrans mobiles.
-- Coordonnées et liens vers les réseaux sociaux.
-- Page de mentions légales.
-- Animation 3D temporaire pour Halloween, affichée le 31 octobre.
+- Présentation personnelle, CV et coordonnées.
+- Sélections musicales Spotify et carrousel de films et séries favoris.
+- Galerie de projets avec liens et affichage progressif.
+- Compétences, parcours professionnel et scolaire, avec filtres.
+- Navigation adaptée aux écrans mobiles.
+- Page de mentions légales (`?display=mentions`).
+- Animation 3D temporaire pour les évennements.
+- Route JSON pour récupérer les informations publiques d’un dépôt GitHub.
 
 ## Stack technique
 
-| Partie | Technologies |
+| Partie | Technologies et organisation |
 | --- | --- |
-| Pages et données | PHP, HTML |
-| Styles | CSS |
-| Interactions | JavaScript |
+| Serveur | PHP, routeur maison, contrôleur frontal et autoloader maison |
+| Données | Tableaux PHP retournés par les fichiers sous `data/`, chargés en lecture seule par `DataStore` |
+| Vues | PHP et HTML, avec layout partagé |
+| Client | JavaScript en modules ES ; contrôleurs et vues séparés pour projets et filtres de parcours |
+| Styles | CSS dans `public/css/`, organisé en base et composants |
 | Animation 3D d’Halloween | Three.js, FBXLoader et modèle FBX |
-| Icônes | Font Awesome |
-| Hébergement visé | Apache avec `mod_rewrite` et PHP |
+| Icônes | Font Awesome chargé depuis CDN |
+| Hébergement | Apache avec `mod_rewrite` et PHP ; `public/` est la racine web |
 
-Les données affichées dans les sections du portfolio sont regroupées dans
-`model/data.php`. Les bibliothèques Three.js et Font Awesome sont chargées depuis
-des CDN. Les lecteurs musicaux sont intégrés depuis Spotify.
+Les lecteurs musicaux sont intégrés depuis Spotify. L’API GitHub est disponible via `GET /api/github/repositories/{repository}?username={owner}` ; elle renvoie le nom complet, la description et l’URL du dépôt. Le navigateur n’en dépend pas actuellement pour afficher la galerie.
 
 ## Démarrage rapide
 
 ### Prérequis
 
-- PHP installé (version avec serveur web intégré) ou Apache configuré pour PHP.
+- PHP 8 ou plus récent (le code utilise notamment les fonctions `str_starts_with` et les types stricts).
 - Un navigateur récent.
-- Une connexion Internet pour les ressources intégrées depuis des services tiers.
+- Une connexion Internet pour les ressources tierces (Spotify, Font Awesome et API GitHub).
 
 ### Lancer en local
 
-À la racine du dépôt, lancez le serveur de développement PHP :
+Depuis la racine du dépôt, lancez le serveur de développement en exposant `public/` :
 
 ```sh
-php -S localhost:8000
+php -S localhost:8000 -t public
 ```
 
-Ouvrez ensuite <http://localhost:8000> dans votre navigateur.
+Ouvrez <http://localhost:8000>. Les mentions légales sont accessibles à <http://localhost:8000/?display=mentions>.
 
-Le serveur intégré de PHP ne lit pas le fichier `.htaccess`. Pour tester les
-règles de réécriture, les pages d’erreur et la redirection HTTPS du site, utilisez
-Apache avec `mod_rewrite` et la prise en charge des fichiers `.htaccess` activés.
+Le serveur intégré de PHP n’applique pas le fichier `public/.htaccess`. Utilisez Apache avec `mod_rewrite` pour vérifier la réécriture, les redirections HTTPS et les pages d’erreur configurées pour la production.
+
+### Route GitHub
+
+```text
+GET /api/github/repositories/{repository}?username={owner}
+```
+
+`username` est facultatif et vaut `noaribote` par défaut. La route appelle l’API publique GitHub ; un `GITHUB_TOKEN` peut être fourni dans l’environnement pour l’authentification. En cas d’échec amont, la route répond avec une erreur JSON et le statut 502.
 
 ## Utilisation
 
-La page d’accueil présente les différentes sections du portfolio. La navigation
-permet d’accéder directement aux projets, aux compétences, au parcours et aux
-coordonnées. Les mentions légales s’ouvrent depuis le pied de page ; elles sont
-aussi accessibles en local à l’adresse
-<http://localhost:8000/index.php?display=mentions>.
+Les contenus des projets, compétences, expériences et formations sont stockés sous forme de tableaux PHP dans `data/`. Pour modifier ces contenus, éditez le fichier de jeu de données concerné en conservant ses clés et son format. Ces fichiers sont chargés par `app/Core/DataStore.php` et sont en lecture seule depuis l’application.
 
-Les contenus des projets, compétences, expériences et formations sont définis
-dans `model/data.php`. La présentation courte affichée sur la page d’accueil et
-dans les métadonnées est dans `views/description.html`.
+La configuration des chemins est dans `config/config.php`. Les contrôleurs coordonnent route et modèle, les modèles préparent les données et les vues produisent le HTML.
 
 ## Structure du projet
 
 ```text
 .
-├── index.php                          # Point d’entrée et assemblage de la page
-├── model/
-│   ├── data.php                       # Projets, compétences, parcours et autres données
-│   └── githubAPI.php                  # Récupération d’une description depuis l’API GitHub
-├── views/
-│   ├── description.html               # Présentation courte
-│   ├── mentions.html                  # Mentions légales
-│   └── events/
-│       └── halloween3DViewer.html     # Conteneur de l’animation d’Halloween
-├── controller/
-│   ├── main.js                        # Carrousel, filtres et interactions
-│   ├── nav.js                         # Navigation et menu responsive
-│   ├── responsive.js                  # Ajustements liés à la taille d’écran
-│   └── events/
-│       └── halloween3DViewer.js       # Scène Three.js et animation FBX
-├── assets/
-│   ├── css/                           # Styles du site
-│   ├── images/                        # Portraits, logos, projets et médias
-│   └── models/                        # Modèle 3D RunningZombie3D.fbx
-├── public/                            # Fichiers publics, dont le CV s’il est présent
-├── error/                             # Pages d’erreur HTTP personnalisées
-├── .htaccess                          # Réécriture d’URL, HTTPS et erreurs Apache
-├── robots.txt                         # Indication du sitemap aux robots
-├── sitemap.xml                        # URL du site pour les moteurs de recherche
-├── LICENSE                            # Conditions de consultation et redistribution
+├── config/
+|   ├── .htaccess                     # Accès direct interdit
+│   └── config.php                    # Constantes de chemins
+├── data/
+|   ├── .htaccess                     # Accès direct interdit
+│   ├── experience.php                # Parcours professionnel et scolaire
+│   ├── media.php                     # Médias et sélections
+│   ├── projects.php                  # Projets
+│   ├── settings.php                  # Présentation et réglages de contenu
+│   └── skills.php                    # Compétences
+├── app/
+|   ├── .htaccess                     # Accès direct interdit
+│   ├── Core/
+│   │   ├── Controller.php            # Contrôleur de base
+│   │   ├── DataStore.php             # Chargement et cache des jeux de données
+│   │   └── Router.php                # Routage des pages et de l’API
+│   ├── Controllers/
+│   │   ├── GitHubController.php      # Réponse JSON GitHub
+│   │   └── HomeController.php        # Accueil et mentions
+│   ├── Models/
+│   │   ├── GitHubApi.php             # Appel à l’API GitHub
+│   │   └── Portfolio.php             # Assemblage des données du portfolio
+│   └── Views/
+│       ├── home/                     # Page d’accueil
+│       ├── mentions/                 # Mentions légales
+│       ├── partials/                 # Description et conteneur Halloween
+│       └── layout.php                # Document HTML partagé
+├── public/                           # Seul document root à exposer
+│   ├── index.php                     # Contrôleur frontal et autoloader
+│   ├── .htaccess                     # Réécritures, HTTPS et pages d’erreur Apache
+│   ├── assets/                       # Images, logos et modèle 3D
+│   ├── css/                          # Styles de base et composants
+│   ├── downloads/                    # CV et styles associés
+│   ├── error/                        # Pages d’erreur statiques
+│   ├── js/
+│   │   ├── app.js                    # Entrée des modules client
+│   │   ├── core/                     # Observable
+│   │   ├── controllers/              # Orchestration des interactions
+│   │   ├── events/                   # Événement 3D Halloween
+│   │   ├── models/                   # État client
+│   │   └── views/                    # Rendu et hooks DOM
+│   ├── robots.txt
+│   └── sitemap.xml
+├── AGENTS.md                         # Instructions de maintenance du dépôt
+├── LICENSE
 └── README.md
 ```
 
 ## Publication
 
-Le site est conçu pour être servi par un hébergement compatible PHP. Le fichier
-`.htaccess` fournit des règles propres à Apache : redirection vers HTTPS,
-réécriture des URL et pages d’erreur personnalisées. Le sitemap déclare
-`https://www.noaribote.fr/index.php` comme URL du site.
+Configurez le serveur pour que le document root pointe vers `public/`. `public/.htaccess` envoie les requêtes ne correspondant pas à un fichier ou dossier existant vers `public/index.php`, et configure les redirections HTTPS et pages d’erreur Apache.
 
 ## Licence
 
-Le fichier [LICENSE](LICENSE) autorise la lecture du code et la redistribution
-de sa version originale non modifiée, sous réserve de conserver la licence et
-d’attribuer clairement l’auteur avec un lien vers le dépôt. La modification,
-l’adaptation et la redistribution de versions modifiées sont interdites sans
-autorisation écrite préalable.
+Le fichier [LICENSE](LICENSE) autorise la lecture du code et la redistribution de sa version originale non modifiée, sous réserve de conserver la licence et d’attribuer clairement l’auteur avec un lien vers le dépôt. La modification, l’adaptation et la redistribution de versions modifiées sont interdites sans autorisation écrite préalable.
 
 ## Auteur
 
