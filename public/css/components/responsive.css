@@ -262,7 +262,8 @@
 }
 
 @media screen and (max-width: 930px) {
-    .mentions button {
+    .mentions button,
+    .mentions .mentions-back {
         top: 10px !important; right: 10px !important;
     }
 
