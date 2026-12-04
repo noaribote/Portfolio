@@ -27,36 +27,6 @@
     box-sizing: border-box;
 }
 
-.blog-brand {
-    position: static;
-    flex: 1 1 auto;
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--darkBlue);
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-.blog-brand img {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 1px solid var(--line);
-}
-
-.blog-brand small {
-    display: block;
-    margin-top: 4px;
-    color: var(--muted);
-    font: 10px var(--mono);
-    font-weight: 400;
-    letter-spacing: .3px;
-}
-
 .blog-back {
     position: static;
     flex: 0 0 auto;

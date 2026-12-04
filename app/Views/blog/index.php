@@ -1,13 +1,11 @@
 <main class="blog-page">
     <header class="blog-header">
         <nav class="limited FlexCenter2 blog-nav">
-            <a class="blog-brand" href="/index" aria-label="Retour à l’accueil">
-                <img src="/assets/images/logo.png" alt="">
-                <div class="responsiveQuotes">
-                    <h4>Noa RIBOTE</h4>
-                    <p><i class="fa-regular fa-circle-dot"></i>&nbsp;Veille informatique</p>
-                </div>
-            </a>
+            <img src="/assets/images/logo.png" alt="logo">
+            <div class="responsiveQuotes">
+                <h4>Noa RIBOTE</h4>
+                <p><i class="fa-regular fa-circle-dot"></i>&nbsp;Veille informatique</p>
+            </div>
             <a class="blog-back" href="/index">Retour <i class="fa-regular fa-share-from-square"></i></a>
         </nav>
     </header>
