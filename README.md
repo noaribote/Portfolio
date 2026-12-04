@@ -97,14 +97,17 @@ La configuration des chemins est dans `config/config.php`. Les contrôleurs coor
 ```text
 .
 ├── config/
+|   ├── .htaccess                     # Accès direct interdit
 │   └── config.php                    # Constantes de chemins
 ├── data/
+|   ├── .htaccess                     # Accès direct interdit
 │   ├── experience.php                # Parcours professionnel et scolaire
 │   ├── media.php                     # Médias et sélections
 │   ├── projects.php                  # Projets
 │   ├── settings.php                  # Présentation et réglages de contenu
 │   └── skills.php                    # Compétences
 ├── app/
+|   ├── .htaccess                     # Accès direct interdit
 │   ├── Core/
 │   │   ├── Controller.php            # Contrôleur de base
 │   │   ├── DataStore.php             # Chargement et cache des jeux de données
@@ -122,10 +125,10 @@ La configuration des chemins est dans `config/config.php`. Les contrôleurs coor
 │       └── layout.php                # Document HTML partagé
 ├── public/                           # Seul document root à exposer
 │   ├── index.php                     # Contrôleur frontal et autoloader
-│   ├── .htaccess                     # Réécriture et règles Apache
-│   ├── assets/                       # Images, modèle 3D et capture du site
-│   ├── css/                          # Styles du site
-│   ├── downloads/                    # CV et ressources téléchargeables
+│   ├── .htaccess                     # Réécritures, HTTPS et pages d’erreur Apache
+│   ├── assets/                       # Images, logos et modèle 3D
+│   ├── css/                          # Styles de base et composants
+│   ├── downloads/                    # CV et styles associés
 │   ├── error/                        # Pages d’erreur statiques
 │   ├── js/
 │   │   ├── app.js                    # Entrée des modules client
@@ -134,7 +137,6 @@ La configuration des chemins est dans `config/config.php`. Les contrôleurs coor
 │   │   ├── events/                   # Événement 3D Halloween
 │   │   ├── models/                   # État client
 │   │   └── views/                    # Rendu et hooks DOM
-│   ├── outdated/                     # Pages conservées de l’ancien site
 │   ├── robots.txt
 │   └── sitemap.xml
 ├── AGENTS.md                         # Instructions de maintenance du dépôt
