@@ -147,6 +147,7 @@ return [
             ["name" => "Microsoft 365", "level" => 1],
             ["name" => "Trello", "level" => 1],
             ["name" => "Diagramme de Gantt", "level" => 0],
+            ["name" => "PBS / WBS", "level" => 2],
         ],
     ]
 ];
