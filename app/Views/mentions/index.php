@@ -1,5 +1,5 @@
 <div class="mentions">
-<a class="mentions-back" href="/index">Retour <i class="fa-regular fa-share-from-square"></i></a>
+<a class="mentions-back" href="<?= (strpos($_SERVER['HTTP_HOST'], 'www.') === 0) ? 'https://www.noaribote.fr' : 'https://noaribote.fr' ?>">Retour <i class="fa-regular fa-share-from-square"></i></a>
 <h1>Mentions <em>légales</em></h1>
 <p>Dernière mise à jour : 29/10/2026</p>
 
