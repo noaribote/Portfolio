@@ -48,6 +48,7 @@ Ce portfolio présente mon parcours, mes compétences, mes projets et mes centre
 
 | Partie | Technologies et organisation |
 | --- | --- |
+| Architecture | MVC (Modèle-Vue-Contrôleur) |
 | Serveur | PHP, routeur maison, contrôleur frontal et autoloader maison |
 | Données | Tableaux PHP retournés par les fichiers sous `data/`, chargés en lecture seule par `DataStore` |
 | Vues | PHP et HTML, avec layout partagé |
