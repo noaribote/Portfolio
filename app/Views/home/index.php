@@ -53,7 +53,7 @@
         <div class="spoty spotyMusic FlexCenter">
             <div class="limited is-position-relative">
                 <div class="spotyContent">
-                    <h1>Avant-goût de mes <em>musiques favorites</em></h1>
+                    <h1>Mes <em>musiques favorites</em></h1>
                     <br><p>
                         J'écoute beaucoup de musique quand je fais usage de ma voiture, l'un de mes passe-temps favoris.
                     </p>
@@ -77,11 +77,11 @@
             <div class="limited FlexCenter2 is-position-relative">
                 <img class="photo1" src="/assets/images/noa/noaribote_side.webp" alt="noa ribote moral side">
                 <div class="contre-photo">
-                    <h1>Mes <em>week-ends</em> se résument <mark id="monoM">souvent</mark>&nbsp;à...</h1>
+                    <h1><em>Activités</em> du week-end</h1>
                     <ul>
                         <li>Travailler sur moi-même</li>
                         <li>Travailler sur mes projets</li>
-                        <li>Entretenir mes liens</li>
+                        <li>Entretenir mes relations</li>
                         <li>Découvrir de nouvelles choses</li>
                     </ul>
                     <i class="fa-regular fa-images"></i>
@@ -93,7 +93,7 @@
                 <div class="spotyContent">
                     <h1>Coups de <em>cœur</em></h1>
                     <br><p>
-                        Vrai cinéphile amateur depuis tout jeune.
+                        J'aime les choses simples, l'audiovisuel en fait partie.
                     </p>
                 </div>
                 <div class="movie-carousel" aria-label="Classement des films">
@@ -147,7 +147,7 @@
                             echo '
                                 <div class="card '.$constante.$visibility.'" data-project-index="'.$cpt.'">
                                     <a href="'.htmlspecialchars($project[4], ENT_QUOTES, 'UTF-8').'" target="_blank" rel="noopener noreferrer">
-                                        <img src="/assets/images/project/'.htmlspecialchars($project[3], ENT_QUOTES, 'UTF-8').'.webp" alt="' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . '" loading="lazy" decoding="async">
+                                        <img src="'.htmlspecialchars($project[3], ENT_QUOTES, 'UTF-8').'" alt="' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . '" loading="lazy" decoding="async">
                                         <div class="FlexCenter animatedArrow">↗</div>
                                     </a>
                                     <h3>

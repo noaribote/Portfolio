@@ -257,7 +257,7 @@ main {
     box-shadow: 0 0 10px #80394a3d;
     overflow: hidden;
     display: block;
-    height: 80%;
+    height: 80%; min-height: 200px;
     position: relative;
 }
 .contentGrid img {
