@@ -24,11 +24,11 @@ return [
             "https://github.com/noaribote/Arbor"
         ],
         "Noa_chid's XMB" => [
-            "Noa_chid's XMB est le meilleur site de recherche et de téléchargement de mods.",
+            "Site de recherche et de téléchargement de mods polyvalent et sécurisé.",
             "Site web",
             2023,
-            "/assets/images/project/ncxmb.webp",
-            "https://www.noachidxmb.xyz/"
+            "https://github.com/noaribote/Noa_chids-XMB/raw/main/image.webp",
+            "https://github.com/noaribote/Noa_chids-XMB"
         ],
         "ASF" => [
             "Application de suivi des finances sécurisée.",
