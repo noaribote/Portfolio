@@ -154,7 +154,11 @@
                                         <strong>'.htmlspecialchars($name, ENT_QUOTES, 'UTF-8').'</strong>
                                         <span class="rightH2">'.htmlspecialchars($project[1], ENT_QUOTES, 'UTF-8').'&nbsp;·&nbsp;'.htmlspecialchars($project[2], ENT_QUOTES, 'UTF-8').'</span>
                                     </h3>
-                                    <p>'.htmlspecialchars($project[0], ENT_QUOTES, 'UTF-8').'</p>
+                                    <button class="seemore" onclick="">
+                                        <span class="description">Fiche projet</span>
+                                        &nbsp;-&nbsp;
+                                        '.htmlspecialchars($project[0], ENT_QUOTES, 'UTF-8').'
+                                    </button>
                                 </div>
                             ';
                             $cpt += 1;

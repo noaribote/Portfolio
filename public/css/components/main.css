@@ -309,13 +309,37 @@ main {
     font-size: 11px;
     color: var(--bordeaux);
 }
-.card p {
+.seemore {
+    width: 70%;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: appear-up .65s forwards;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-family: var(--sans);
+    letter-spacing: 0.6px;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
-    overflow: hidden;
     text-overflow: ellipsis;
+    overflow: hidden;
     font-size: 11px;
+    line-height: 1.4;
+    transition: 0.1s ease-in-out;
+    text-align: left;
+} .seemore:hover {
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.seemore .description {
+    color: var(--bordeaux);
+    text-decoration: underline;
+}
+
+.seemore:hover .description {
+    text-decoration: none;
 }
 
 .toGithub {
