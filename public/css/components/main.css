@@ -309,13 +309,265 @@ main {
     font-size: 11px;
     color: var(--bordeaux);
 }
-.card p {
+.seemore {
+    width: 70%;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: appear-up .65s forwards;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-family: var(--sans);
+    letter-spacing: 0.6px;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
-    overflow: hidden;
     text-overflow: ellipsis;
+    overflow: hidden;
     font-size: 11px;
+    line-height: 1.4;
+    transition: 0.1s ease-in-out;
+    text-align: left;
+} .seemore:hover {
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.seemore .description {
+    color: var(--bordeaux);
+    text-decoration: underline;
+}
+
+.seemore:hover .description {
+    text-decoration: none;
+}
+
+.project-readme-modal {
+    position: fixed;
+    inset: 50% auto auto 50%;
+    margin: auto;
+    box-sizing: border-box;
+    transform: translate(-50%, -50%);
+    width: min(860px, calc(100vw - 32px));
+    max-width: none;
+    max-height: min(82vh, 900px);
+    padding: 0;
+    border: 1px solid var(--line);
+    color: var(--text);
+    background: var(--papierClair);
+    box-shadow: 0 24px 90px #202d4370;
+    overflow: hidden;
+    animation: project-readme-enter .22s ease-out both;
+} .project-readme-modal.is-closing { animation: project-readme-exit .18s ease-in both; }
+
+.project-readme-modal::backdrop {
+    background: #202d43b8;
+    backdrop-filter: blur(5px);
+}
+
+.project-readme-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.project-readme-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex: 0 0 auto;
+    gap: 20px;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 26px 30px 20px;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(120deg, #f5f4f0, #eee9e4);
+}
+
+.project-readme-header > div {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.project-readme-kicker {
+    margin: 0 0 8px;
+    color: var(--bordeaux);
+    font: 11px var(--mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.project-readme-header h2 {
+    margin: 0;
+    color: var(--darkBlue);
+    font: 500 clamp(25px, 4vw, 38px)/1.1 var(--serif);
+    overflow-wrap: anywhere;
+}
+
+.project-readme-close {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--darkBlue);
+    cursor: pointer;
+    transition: .15s ease;
+}
+
+.project-readme-close:hover {
+    background: var(--bordeaux);
+    border-color: var(--bordeaux);
+    color: var(--papierClair);
+}
+
+.project-readme-content {
+    min-width: 0;
+    flex: 0 1 auto;
+    max-height: min(60vh, 650px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+    padding: 26px 30px;
+    font: 15px/1.75 var(--sans);
+    pointer-events: auto;
+    cursor: auto;
+}
+
+.project-readme-content > * {
+    max-width: 100%;
+    pointer-events: none;
+}
+
+.project-readme-content h2,
+.project-readme-content h3,
+.project-readme-content h4 {
+    max-width: 100%;
+    margin: 1.6em 0 .5em;
+    color: var(--darkBlue);
+    font-family: var(--serif);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.project-readme-content h2 {
+    font-size: 29px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+}
+
+.project-readme-content h3 { font-size: 23px; }
+.project-readme-content p { margin: .7em 0 1em; }
+.project-readme-content ul { padding-left: 1.4em; }
+.project-readme-content li::marker { color: var(--bordeaux); }
+
+.project-readme-content a {
+    color: var(--bordeaux);
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.project-readme-content img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 18px auto;
+}
+
+.project-readme-content img.readme-badge {
+    display: inline-block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    margin: 0 4px 4px 0;
+    vertical-align: middle;
+}
+
+.project-readme-content blockquote {
+    margin: 1em 0;
+    padding: 2px 16px;
+    border-left: 3px solid var(--bordeaux);
+    color: var(--muted);
+}
+
+.project-readme-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-collapse: collapse;
+}
+
+.project-readme-content th,
+.project-readme-content td {
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    text-align: left;
+}
+
+.project-readme-content th {
+    color: var(--darkBlue);
+    background: #202d4308;
+}
+
+.project-readme-content code {
+    padding: .12em .35em;
+    background: #202d4310;
+    color: var(--bordeaux);
+    font: .9em var(--mono);
+}
+
+.project-readme-content pre {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 16px;
+    background: var(--darkBlue);
+    color: var(--papierClair);
+    line-height: 1.55;
+}
+
+.project-readme-content pre code {
+    padding: 0;
+    background: none;
+    color: inherit;
+}
+
+.project-readme-footer {
+    flex: 0 0 auto;
+    min-width: 0;
+    padding: 8px 30px;
+    border-top: 1px solid var(--line);
+    text-align: right;
+    box-sizing: border-box;
+    line-height: 1.2;
+}
+
+.project-readme-footer a {
+    display: inline-block;
+    max-width: 100%;
+    padding: 10px 15px;
+    background: var(--papierClair);
+    color: var(--darkBlue);
+    font: 12px var(--mono);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    border: 0;
+    transform: scale(1);
+    transition: transform .05s ease-in-out;
+    cursor: pointer;
+}
+
+.project-readme-footer a:hover,
+.project-readme-footer a:focus-visible {
+    color: var(--darkBlue);
+    transform: scale(1.03);
 }
 
 .toGithub {

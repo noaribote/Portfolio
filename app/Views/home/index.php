@@ -154,13 +154,27 @@
                                         <strong>'.htmlspecialchars($name, ENT_QUOTES, 'UTF-8').'</strong>
                                         <span class="rightH2">'.htmlspecialchars($project[1], ENT_QUOTES, 'UTF-8').'&nbsp;·&nbsp;'.htmlspecialchars($project[2], ENT_QUOTES, 'UTF-8').'</span>
                                     </h3>
-                                    <p>'.htmlspecialchars($project[0], ENT_QUOTES, 'UTF-8').'</p>
+                                    <button class="seemore" type="button" data-readme-url="'.htmlspecialchars($project[5], ENT_QUOTES, 'UTF-8').'" data-project-name="'.htmlspecialchars($name, ENT_QUOTES, 'UTF-8').'" data-project-type="'.htmlspecialchars($project[1], ENT_QUOTES, 'UTF-8').'" data-project-year="'.htmlspecialchars($project[2], ENT_QUOTES, 'UTF-8').'">
+                                        <span class="description">Fiche projet</span>
+                                        &nbsp;-&nbsp;
+                                        '.htmlspecialchars($project[0], ENT_QUOTES, 'UTF-8').'
+                                    </button>
                                 </div>
                             ';
                             $cpt += 1;
                         }
                     ?>
                 </div>
+                <dialog class="project-readme-modal" aria-labelledby="project-readme-title">
+                    <div class="project-readme-shell">
+                        <header class="project-readme-header">
+                            <div><p class="project-readme-kicker">Fiche projet <span aria-hidden="true">·</span> <span data-readme-meta></span></p><h2 id="project-readme-title" data-readme-title></h2></div>
+                            <button type="button" class="project-readme-close" aria-label="Fermer la fiche projet"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                        </header>
+                        <div class="project-readme-content" data-readme-content aria-live="polite"><p>Chargement du README…</p></div>
+                        <footer class="project-readme-footer"><a data-readme-source target="_blank" rel="noopener noreferrer">Consulter sur GitHub&nbsp;↗</a></footer>
+                    </div>
+                </dialog>
                 <?php if (count($data['Projects']) > 4): ?>
                     <button class="toGithub projects-show-more" type="button" aria-expanded="false">Voir tous les projets sélectionnés</button>
                 <?php endif; ?>

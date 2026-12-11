@@ -394,6 +394,23 @@
 }
 
 @media screen and (max-width: 600px) {
+    .project-readme-header,
+    .project-readme-content {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+    .project-readme-modal,
+    .project-readme-shell,
+    .project-readme-header,
+    .project-readme-content,
+    .project-readme-footer {
+        box-sizing: border-box !important;
+    }
+
+    .project-readme-footer {
+        padding: 10px 20px !important;
+    }
     .spoty {
         margin: 24px 0 !important;
         padding: 24px 0 !important;

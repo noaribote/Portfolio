@@ -27,3 +27,27 @@
     from { opacity: 0; transform: scale(.96); }
     to { opacity: 1; transform: scale(1); }
 }
+
+@keyframes project-readme-enter {
+    from {
+        opacity: 0;
+        transform: translate(-50%, calc(-50% + 12px)) scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes project-readme-exit {
+    from {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(.98);
+    }
+}
