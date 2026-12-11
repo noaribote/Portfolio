@@ -15,10 +15,30 @@ export default class ProjectReadmeView {
     }
 
     onClose(callback) {
-        this.closeButton?.addEventListener('click', callback);
-        this.dialog.addEventListener('click', (event) => {
-            if (event.target === this.dialog) callback();
+        this.dialog.addEventListener('cancel', (event) => {
+            event.preventDefault();
+            this.close(callback);
         });
+        this.closeButton?.addEventListener('click', (event) => {
+            event.preventDefault();
+            this.close(callback);
+        });
+        this.dialog.addEventListener('click', (event) => {
+            if (event.target === this.dialog) this.close(callback);
+        });
+    }
+
+    close(callback) {
+        if (this.dialog.classList.contains('is-closing') || !this.dialog.open) return;
+        this.dialog.classList.add('is-closing');
+        this.dialog.addEventListener('animationend', () => {
+            callback();
+            this.dialog.classList.remove('is-closing');
+        }, { once: true });
+        this.dialog.addEventListener('animationcancel', () => {
+            if (this.dialog.open) callback();
+            this.dialog.classList.remove('is-closing');
+        }, { once: true });
     }
 
     showProject(button) {
@@ -53,7 +73,12 @@ export default class ProjectReadmeView {
                 element.target = '_blank';
                 element.rel = 'noopener noreferrer';
             }
-            if (element.matches('img')) element.loading = 'lazy';
+            if (element.matches('img')) {
+                element.loading = 'lazy';
+                if (/^https?:\/\/img\.shields\.io\//i.test(element.src)) {
+                    element.classList.add('readme-badge');
+                }
+            }
         });
         this.content.replaceChildren(template.content);
     }
