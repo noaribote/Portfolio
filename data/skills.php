@@ -69,6 +69,7 @@ return [
             ["name" => "DevTools navigateur", "level" => 0],
             ["name" => "npm", "level" => 1],
             ["name" => "pip", "level" => 1],
+            ["name" => "XAMPP", "level" => 0],
         ],
         "Hébergement & déploiement" => [
             ["name" => "OVHcloud", "level" => 0],
