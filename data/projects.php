@@ -7,7 +7,7 @@ return [
             "Application web",
             2026,
             "https://github.com/noaribote/ALOUS-FRANCE-website/raw/main/www/db/content/image/projects/image.png",
-            "https://www.alous.fr/",
+            "https://github.com/noaribote/ALOUS-FRANCE-website",
             "https://github.com/noaribote/ALOUS-FRANCE-website/blob/main/README.md"
         ],
         "Instagram Data Viewer" => [
@@ -42,13 +42,13 @@ return [
             "https://github.com/noaribote/ASF",
             "https://github.com/noaribote/ASF/blob/main/README.md"
         ],
-        "AscensionZ Launcher" => [
-            "Launcher Minecraft moddé indépendant et sécurisé, inspiré de HunterZ : Survie réaliste post-apocalypse zombie.",
-            "Application",
+        "Maplà" => [
+            "Carte interactive pour situer et partager des lieux de façon sécurisée avec GPS intégré. Utilisation optimisée pour les trajets en voiture.",
+            "Application web",
             2026,
-            "https://github.com/noaribote/AscensionZ-Launcher/raw/main/public/image.png",
-            "https://github.com/noaribote/AscensionZ-Launcher",
-            "https://github.com/noaribote/AscensionZ-Launcher/blob/main/README.md"
+            "https://github.com/noaribote/mapla/raw/main/image.png",
+            "https://github.com/noaribote/mapla",
+            "https://github.com/noaribote/mapla/blob/main/README.md"
         ],
         "CHMOD Calculator" => [
             "Calculateur et conversions des permissions de la commande Linux CHMOD.",
@@ -66,13 +66,13 @@ return [
             "https://github.com/noaribote/mw4-menu",
             "https://github.com/noaribote/mw4-menu/blob/main/README.md"
         ],
-        "NCV1 ModLoader" => [
-            "Le NCV1 ModLoader est un outil de modification pour GTA ONLINE sur PS3, permettant de personnaliser l’expérience de jeu grâce à différentes fonctionnalités et modifications intégrées.",
-            "Modding",
-            2025,
-            "https://github.com/noaribote/NCV1-ModLoader/raw/main/images/jeu0.png",
-            "https://github.com/noaribote/NCV1-ModLoader",
-            "https://github.com/noaribote/NCV1-ModLoader/blob/main/README.md"
+        "tPlan" => [
+            "Application de gestion de tâches sécurisée.",
+            "Application",
+            2026,
+            "https://github.com/noaribote/tPlan/raw/main/public/app.png",
+            "https://github.com/noaribote/tPlan",
+            "https://github.com/noaribote/tPlan/blob/main/README.md"
         ],
         "The Walking Dead Universe" => [
             "Site one-page factice présentant les différentes séries de l'univers de The Walking Dead et expérimentant le 'touch' et l'optimisation. Inlcus un outil de compression webm spécifique.",
