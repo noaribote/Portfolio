@@ -365,6 +365,10 @@ main {
     backdrop-filter: blur(5px);
 }
 
+body.project-readme-open {
+    overflow: hidden;
+}
+
 .project-readme-shell {
     display: flex;
     flex-direction: column;

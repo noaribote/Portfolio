@@ -15,6 +15,9 @@ export default class ProjectReadmeView {
     }
 
     onClose(callback) {
+        this.dialog.addEventListener('close', () => {
+            document.body.classList.remove('project-readme-open');
+        });
         this.dialog.addEventListener('cancel', (event) => {
             event.preventDefault();
             this.close(callback);
@@ -33,10 +36,12 @@ export default class ProjectReadmeView {
         this.dialog.classList.add('is-closing');
         this.dialog.addEventListener('animationend', () => {
             callback();
+            document.body.classList.remove('project-readme-open');
             this.dialog.classList.remove('is-closing');
         }, { once: true });
         this.dialog.addEventListener('animationcancel', () => {
             if (this.dialog.open) callback();
+            document.body.classList.remove('project-readme-open');
             this.dialog.classList.remove('is-closing');
         }, { once: true });
     }
@@ -47,6 +52,7 @@ export default class ProjectReadmeView {
         this.source.href = button.dataset.readmeUrl;
         this.showMessage('Chargement du README…');
         this.dialog.showModal();
+        document.body.classList.add('project-readme-open');
     }
 
     showMarkdown(markdown, baseUrl) {
