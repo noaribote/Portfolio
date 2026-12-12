@@ -383,7 +383,7 @@ body.project-readme-open {
     justify-content: space-between;
     flex: 0 0 auto;
     gap: 20px;
-    min-width: 0;
+    min-width: 0; height: 100px !important;
     box-sizing: border-box;
     padding: 26px 30px 20px;
     border-bottom: 1px solid var(--line);
