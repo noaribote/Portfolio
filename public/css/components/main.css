@@ -350,7 +350,7 @@ main {
     transform: translate(-50%, -50%);
     width: min(860px, calc(100vw - 32px));
     max-width: none;
-    max-height: min(82vh, 900px);
+    height: min(82vh, 900px);
     padding: 0;
     border: 1px solid var(--line);
     color: var(--text);
