@@ -7,10 +7,9 @@ return [
         "track/5GogEntGPBpfo9vTfIFvJk?utm_source=generator&si=069b6ad6a2314690",
         "track/6TVhP2a7ESba4pR5ePflRw?utm_source=generator&si=ce65855754084301",
         "track/2bLqfJjuC5syrsgDsZfGmn?utm_source=generator&si=6f831eb7d3ee4e0b",
-        "track/4GD3gjZhBEqVY4rUK4AbzV?utm_source=generator&si=fd594f1fd85746bb",
         "track/2VOomzT6VavJOGBeySqaMc?utm_source=generator&si=be0bea7fd0de4548",
-        "track/4HCOHRCSQelz2GPX8iTamO?utm_source=generator&si=2c05f6e7226a46b1",
-        "album/77HpsjuhHrcZhIp0PyiROw?utm_source=generator&si=d71c5669824d482c"
+        "album/77HpsjuhHrcZhIp0PyiROw?utm_source=generator&si=d71c5669824d482c",
+        "track/4GD3gjZhBEqVY4rUK4AbzV?utm_source=generator&si=fd594f1fd85746bb"
     ],
     'Movies' => ["oppenheimer", "rogueone", "odyssee", "andor", "transformers3", "breakingbad", "starwars7", "thewalkingdead", "bettercallsaul", "oneswholives"]
 ];
