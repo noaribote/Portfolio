@@ -365,6 +365,20 @@ main {
     backdrop-filter: blur(5px);
 }
 
+.project-readme-loader {
+    display: grid;
+    place-items: center;
+    width: 100%; height: 100%;
+}
+.project-readme-loader[hidden], .project-readme-shell[hidden] { display: none; }
+.project-readme-spinner {
+    width: 46px; height: 46px;
+    border: 4px solid #202d4320;
+    border-top-color: var(--bordeaux);
+    border-radius: 50%;
+    animation: project-readme-spin .75s linear infinite;
+}
+
 body.project-readme-open {
     overflow: hidden;
 }

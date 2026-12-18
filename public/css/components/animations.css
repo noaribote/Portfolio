@@ -40,6 +40,8 @@
     }
 }
 
+@keyframes project-readme-spin { to { transform: rotate(360deg); } }
+
 @keyframes project-readme-exit {
     from {
         opacity: 1;

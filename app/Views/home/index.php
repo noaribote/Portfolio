@@ -166,6 +166,9 @@
                     ?>
                 </div>
                 <dialog class="project-readme-modal" aria-labelledby="project-readme-title">
+                    <div class="project-readme-loader" data-readme-loader role="status" aria-label="Chargement du README">
+                        <span class="project-readme-spinner" aria-hidden="true"></span>
+                    </div>
                     <div class="project-readme-shell">
                         <header class="project-readme-header">
                             <div><p class="project-readme-kicker">Fiche projet <span aria-hidden="true">·</span> <span data-readme-meta></span></p><h2 id="project-readme-title" data-readme-title></h2></div>

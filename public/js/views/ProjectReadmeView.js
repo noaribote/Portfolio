@@ -6,8 +6,11 @@ export default class ProjectReadmeView {
         this.title = dialog.querySelector('[data-readme-title]');
         this.meta = dialog.querySelector('[data-readme-meta]');
         this.content = dialog.querySelector('[data-readme-content]');
+        this.loader = dialog.querySelector('[data-readme-loader]');
+        this.shell = dialog.querySelector('.project-readme-shell');
         this.source = dialog.querySelector('[data-readme-source]');
         this.closeButton = dialog.querySelector('.project-readme-close');
+        this.closeToken = 0;
     }
 
     get readmeButtons() {
@@ -33,13 +36,16 @@ export default class ProjectReadmeView {
 
     close(callback) {
         if (this.dialog.classList.contains('is-closing') || !this.dialog.open) return;
+        const token = ++this.closeToken;
         this.dialog.classList.add('is-closing');
         this.dialog.addEventListener('animationend', () => {
+            if (token !== this.closeToken || !this.dialog.classList.contains('is-closing')) return;
             callback();
             document.body.classList.remove('project-readme-open');
             this.dialog.classList.remove('is-closing');
         }, { once: true });
         this.dialog.addEventListener('animationcancel', () => {
+            if (token !== this.closeToken || !this.dialog.classList.contains('is-closing')) return;
             if (this.dialog.open) callback();
             document.body.classList.remove('project-readme-open');
             this.dialog.classList.remove('is-closing');
@@ -47,11 +53,15 @@ export default class ProjectReadmeView {
     }
 
     showProject(button) {
+        this.closeToken += 1;
+        this.dialog.classList.remove('is-closing');
         this.title.textContent = button.dataset.projectName || 'Projet';
         this.meta.textContent = `${button.dataset.projectType || ''} · ${button.dataset.projectYear || ''}`;
         this.source.href = button.dataset.readmeUrl;
         this.showMessage('Chargement du README…');
-        this.dialog.showModal();
+        this.loader.hidden = false;
+        this.shell.hidden = true;
+        if (!this.dialog.open) this.dialog.showModal();
         document.body.classList.add('project-readme-open');
     }
 
@@ -87,9 +97,13 @@ export default class ProjectReadmeView {
             }
         });
         this.content.replaceChildren(template.content);
+        this.loader.hidden = true;
+        this.shell.hidden = false;
     }
 
     showError(error) {
+        this.loader.hidden = true;
+        this.shell.hidden = false;
         this.showMessage(`${error.message || 'Impossible de charger le README.'} Vous pouvez l’ouvrir directement sur GitHub.`);
     }
 
