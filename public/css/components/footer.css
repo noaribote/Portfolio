@@ -1,4 +1,4 @@
-footer {
+footer:where(:not(.project-readme-footer)) {
     margin-top: 40px;
     background: var(--blue);
     position: relative;
@@ -7,7 +7,7 @@ footer {
     overflow: hidden;
 }
 
-footer::before {
+footer:where(:not(.project-readme-footer))::before {
   content: "";
   position: absolute;
   width: 590px;
