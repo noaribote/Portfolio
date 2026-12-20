@@ -5,7 +5,6 @@
 **Portfolio personnel présentant mes projets, compétences, centres d’intérêt et parcours.**
 
 ![PHP](https://img.shields.io/badge/PHP-8%2B-777BB4)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES%20modules-F7DF1E)
 ![Statut](https://img.shields.io/badge/statut-en%20ligne-brightgreen)
 
 [Voir le portfolio](https://www.noaribote.fr) · [Code source](https://github.com/noaribote/Portfolio) · [Me contacter](mailto:noaribotemoral@gmail.com)
