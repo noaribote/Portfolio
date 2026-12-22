@@ -42,14 +42,6 @@ return [
             "https://github.com/noaribote/ASF",
             "https://github.com/noaribote/ASF/blob/main/README.md"
         ],
-        "Maplà" => [
-            "Carte interactive pour situer et partager des lieux de façon sécurisée avec GPS intégré. Utilisation optimisée pour les trajets en voiture.",
-            "Application web",
-            2026,
-            "https://github.com/noaribote/mapla/raw/main/image.png",
-            "https://github.com/noaribote/mapla",
-            "https://github.com/noaribote/mapla/blob/main/README.md"
-        ],
         "CHMOD Calculator" => [
             "Calculateur et conversions des permissions de la commande Linux CHMOD.",
             "Site web",
