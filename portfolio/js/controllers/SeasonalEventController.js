@@ -28,7 +28,6 @@ async function play(container) {
 
     function cleanup() {
         window.removeEventListener('resize', fit);
-        // Les copies d'un même cadeau partagent leurs ressources.
         const resources = new Set();
         scene.traverse(object => {
             if (object.geometry) resources.add(object.geometry);
