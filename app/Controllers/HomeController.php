@@ -13,6 +13,7 @@ final class HomeController extends Controller
     public function index(bool $showMentions, bool $showBlog = false): void
     {
         $data = Portfolio::all();
+        $data['description'] = trim(file_get_contents(VIEW_PATH . '/partials/description.php'));
         $data['showMentions'] = $showMentions;
         $data['showBlog'] = $showBlog;
         $data['blogArticles'] = $showBlog ? NewsFeed::articles() : [];

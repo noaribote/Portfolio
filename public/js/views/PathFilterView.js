@@ -9,6 +9,13 @@ export default class PathFilterView {
         this.buttons.forEach((button) => {
             button.addEventListener('click', () => callback(button.dataset.pathFilter));
         });
+        this.items.filter((item) => item.id).forEach((item) => {
+            this.root.querySelectorAll(`a[href="#${item.id}"]`).forEach((link) => {
+                link.addEventListener('click', () => {
+                    if (item.hidden) callback(item.dataset.pathCategory);
+                });
+            });
+        });
     }
 
     render(filter) {

@@ -11,5 +11,16 @@ return [
         "album/77HpsjuhHrcZhIp0PyiROw?utm_source=generator&si=d71c5669824d482c",
         "track/4GD3gjZhBEqVY4rUK4AbzV?utm_source=generator&si=fd594f1fd85746bb"
     ],
-    'Movies' => ["oppenheimer", "rogueone", "odyssee", "andor", "transformers3", "breakingbad", "starwars7", "thewalkingdead", "bettercallsaul", "oneswholives"]
+    'Movies' => [
+        'oppenheimer' => 'Oppenheimer',
+        'rogueone' => 'Rogue One',
+        'odyssee' => 'L’Odyssée',
+        'andor' => 'Andor',
+        'transformers3' => 'Transformers 3',
+        'breakingbad' => 'Breaking Bad',
+        'starwars7' => 'Star Wars VII',
+        'thewalkingdead' => 'The Walking Dead',
+        'bettercallsaul' => 'Better Call Saul',
+        'oneswholives' => 'The Ones Who Live',
+    ],
 ];

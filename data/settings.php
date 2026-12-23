@@ -2,6 +2,6 @@
 
 return [
     'pdfCV' => '01-12-26',
-    'SpotifyHeight' => 120,
+    'SpotifyHeight' => 152,
     'SpotifyWidth' => 300
 ];

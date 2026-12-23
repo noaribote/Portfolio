@@ -9,14 +9,19 @@ if (dialog) {
     let requestId = 0;
 
     view.readmeButtons.forEach((button) => {
-        button.addEventListener('click', async () => {
+        button.addEventListener('click', async (event) => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
             const id = ++requestId;
             view.showProject(button);
             try {
-                const { markdown, baseUrl } = await model.load(button.dataset.readmeUrl);
-                if (id === requestId) view.showMarkdown(markdown, baseUrl);
-            } catch (error) {
-                if (id === requestId) view.showError(error);
+                const [{ markdown, baseUrl }, { marked }] = await Promise.all([
+                    model.load(button.dataset.readmeUrl),
+                    import('https://cdn.jsdelivr.net/npm/marked/lib/marked.esm.js'),
+                ]);
+                if (id === requestId) view.showMarkdown(marked.parse(markdown, { gfm: true }), baseUrl);
+            } catch {
+                if (id === requestId) view.showError();
             }
         });
     });

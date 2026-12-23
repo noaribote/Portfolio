@@ -1,36 +1,21 @@
-window.addEventListener("DOMContentLoaded", () => {
-    const bindScroll = (selector, target) => {
-        const button = document.querySelector(selector);
-        const section = document.getElementById(target);
-        if (button && section) button.addEventListener("click", () => section.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-        }));
+const toggle = document.getElementById('responsiveNAV');
+const menu = document.getElementById('ResponsiveDisplays');
+
+if (toggle && menu) {
+    const setOpen = (open) => {
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Menu');
+        menu.classList.toggle('responsivenavbar', open);
     };
-
-    bindScroll("#nav-contact", "end");
-    bindScroll("#nav-skills", "skills");
-    bindScroll("#nav-paths", "paths");
-    document.querySelectorAll(".nav-project").forEach(button => {
-        button.addEventListener("click", () => document.getElementById("projects")?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('click', (event) => {
+        if (!toggle.contains(event.target)) setOpen(false);
     });
-    const mentionsButton = document.querySelector("#mentionsBTN button");
-    if (mentionsButton) mentionsButton.addEventListener('click', () => { window.location.href = '/index?display=mentions'; });
-    const sourceButton = document.querySelector("#sourceBTN button");
-    if (sourceButton) sourceButton.addEventListener('click', () => { window.open('https://github.com/noaribote/Portfolio', '_blank', 'noopener'); });
-    document.getElementById("nav-about")?.addEventListener("click", () => { window.scrollTo({ top: 100, behavior: 'smooth' }); });
-
-    document.getElementById("responsiveNAV")?.addEventListener('click', () => {
-        document.getElementById("ResponsiveDisplays")?.classList.add("responsivenavbar");
-        document.getElementById("onlyCloseResponsive")?.classList.add("is-visible");
-        document.getElementById("responsiveNAV")?.classList.add("is-hidden");
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            setOpen(false);
+            toggle.focus();
+        }
     });
-
-    document.querySelectorAll(".responsiveOpac").forEach(btn => {
-        btn.addEventListener('click', () => {
-            document.getElementById("ResponsiveDisplays")?.classList.remove("responsivenavbar");
-            document.getElementById("onlyCloseResponsive")?.classList.remove("is-visible");
-            document.getElementById("responsiveNAV")?.classList.remove("is-hidden");
-        });
-    });
-});
+    window.matchMedia('(max-width: 930px)').addEventListener('change', () => setOpen(false));
+}

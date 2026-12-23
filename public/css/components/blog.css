@@ -1,5 +1,3 @@
-@import url('responsive.css');
-
 .blog-open {
     min-height: 100vh;
     height: auto;
@@ -37,7 +35,7 @@
     border: 1px solid var(--line);
     border-radius: 7px;
     padding: 11px 15px;
-    transition: .15s ease;
+    transition: var(--motion-duration) ease;
 }
 
 .blog-back:hover {

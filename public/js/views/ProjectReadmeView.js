@@ -1,5 +1,3 @@
-import { marked } from 'https://cdn.jsdelivr.net/npm/marked/lib/marked.esm.js';
-
 export default class ProjectReadmeView {
     constructor(dialog) {
         this.dialog = dialog;
@@ -7,7 +5,6 @@ export default class ProjectReadmeView {
         this.meta = dialog.querySelector('[data-readme-meta]');
         this.content = dialog.querySelector('[data-readme-content]');
         this.loader = dialog.querySelector('[data-readme-loader]');
-        this.shell = dialog.querySelector('.project-readme-shell');
         this.source = dialog.querySelector('[data-readme-source]');
         this.closeButton = dialog.querySelector('.project-readme-close');
         this.closeToken = 0;
@@ -56,23 +53,32 @@ export default class ProjectReadmeView {
         this.closeToken += 1;
         this.dialog.classList.remove('is-closing');
         this.title.textContent = button.dataset.projectName || 'Projet';
-        this.meta.textContent = `${button.dataset.projectType || ''} · ${button.dataset.projectYear || ''}`;
+        this.meta.textContent = [button.dataset.projectType, button.dataset.projectYear].filter(Boolean).join(' · ');
         this.source.href = button.dataset.readmeUrl;
         this.showMessage('Chargement du README…');
         this.loader.hidden = false;
-        this.shell.hidden = true;
+        this.content.hidden = true;
         if (!this.dialog.open) this.dialog.showModal();
         document.body.classList.add('project-readme-open');
     }
 
-    showMarkdown(markdown, baseUrl) {
+    showMarkdown(html, baseUrl) {
         const template = document.createElement('template');
-        template.innerHTML = marked.parse(markdown, { gfm: true, breaks: false });
-        template.content.querySelectorAll('script, iframe, object, embed, form, style').forEach((node) => node.remove());
+        template.innerHTML = html;
+        template.content.querySelectorAll('script, iframe, object, embed, form, style, link, meta, base, svg, math').forEach((node) => node.remove());
+        // Le titre du dialogue est un h2. Les titres du document commencent au niveau suivant.
+        template.content.querySelectorAll('h1, h2, h3, h4, h5').forEach((heading) => {
+            const level = Math.min(6, Number(heading.tagName.slice(1)) + 2);
+            const nested = document.createElement(`h${level}`);
+            nested.append(...heading.childNodes);
+            heading.replaceWith(nested);
+        });
         template.content.querySelectorAll('*').forEach((element) => {
             [...element.attributes].forEach((attribute) => {
                 const name = attribute.name.toLowerCase();
-                if (name.startsWith('on') || name === 'srcdoc') element.removeAttribute(attribute.name);
+                if (name.startsWith('on') || ['id', 'style', 'srcdoc', 'srcset'].includes(name)) {
+                    element.removeAttribute(attribute.name);
+                }
             });
             for (const attributeName of ['href', 'src']) {
                 const value = element.getAttribute(attributeName);
@@ -97,14 +103,15 @@ export default class ProjectReadmeView {
             }
         });
         this.content.replaceChildren(template.content);
+        this.content.scrollTop = 0;
         this.loader.hidden = true;
-        this.shell.hidden = false;
+        this.content.hidden = false;
     }
 
-    showError(error) {
+    showError() {
         this.loader.hidden = true;
-        this.shell.hidden = false;
-        this.showMessage(`${error.message || 'Impossible de charger le README.'} Vous pouvez l’ouvrir directement sur GitHub.`);
+        this.content.hidden = false;
+        this.showMessage('Le README est momentanément indisponible. Vous pouvez l’ouvrir directement sur GitHub.');
     }
 
     showMessage(message) {

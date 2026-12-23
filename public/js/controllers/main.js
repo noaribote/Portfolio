@@ -11,28 +11,34 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!movies.length) return;
 
     let current = 0;
-    const step = () => movies[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).gap || 0);
-    const visibleCount = () => Math.max(1, Math.floor((viewport.clientWidth + parseFloat(getComputedStyle(track).gap || 0)) / step()));
-    const maxStart = () => Math.max(0, movies.length - visibleCount());
-    const update = () => {
-        current = Math.min(current, maxStart());
-        track.style.transform = `translateX(${-current * step()}px)`;
+    let last = 0;
+    let step = 0;
+
+    const showMovie = target => {
+        current = Math.max(0, Math.min(target, last));
+        track.style.transform = `translateX(${-current * step}px)`;
         previous.disabled = current === 0;
-        next.disabled = current >= maxStart();
+        next.disabled = current === last;
         dots.forEach((dot, index) => {
             const active = index === current;
             dot.classList.toggle('is-active', active);
             dot.setAttribute('aria-current', active ? 'true' : 'false');
-            dot.hidden = index > maxStart();
+            dot.hidden = index > last;
         });
     };
 
-    const showMovie = (target) => {
-        const bounded = Math.max(0, Math.min(target, maxStart()));
-        if (bounded === current) return;
-        current = bounded;
-        update();
+    const measure = () => {
+        const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+        step = movies[0].offsetWidth + gap;
+        if (!step) return;
+        const visible = Math.max(1, Math.floor((viewport.clientWidth + gap) / step));
+        last = Math.max(0, movies.length - visible);
+        showMovie(current);
     };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(viewport);
+    observer.observe(track);
 
     previous.addEventListener('click', () => showMovie(current - 1));
     next.addEventListener('click', () => showMovie(current + 1));
@@ -60,12 +66,4 @@ document.addEventListener('DOMContentLoaded', () => {
         touchStartX = null;
         touchStartY = null;
     }, { passive: true });
-
-    window.addEventListener('resize', () => requestAnimationFrame(update));
-    update();
-
-    const copyright = document.getElementById("copyRightAnnee");
-    if (copyright) copyright.textContent = "© " + new Date().getFullYear() + " RIBOTE--MORAL Noa";
-    document.getElementById("toTOPButton-footer")?.addEventListener("click", () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-
 });

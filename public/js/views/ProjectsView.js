@@ -3,6 +3,15 @@ export default class ProjectsView {
         this.button = root.querySelector('.projects-show-more');
         this.projects = [...(root.querySelector('.contentGrid')?.querySelectorAll('.is-hidden-project') ?? [])];
         this.githubLink = root.getElementById('GoToGit');
+        this.descriptions = new Map([...root.querySelectorAll('[data-repo-description]')].map(
+            (element) => [element.dataset.repoDescription.toLowerCase(), element]
+        ));
+    }
+
+    renderDescriptions(descriptions) {
+        for (const [repo, description] of descriptions) {
+            this.descriptions.get(repo).textContent = description;
+        }
     }
 
     onStart(callback) {
@@ -23,7 +32,7 @@ export default class ProjectsView {
         this.button?.classList.add('is-hidden-project');
     }
 
-    nextProjectTop(index) {
-        return this.projects[index]?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY;
+    lastVisibleBottom(index) {
+        return this.projects[index - 1]?.getBoundingClientRect().bottom ?? Number.POSITIVE_INFINITY;
     }
 }
