@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <script>
-        // Garder la première image pendant la mise en page initiale.
         const rootStyle = document.documentElement.style;
         rootStyle.setProperty('--entrance-state', 'paused');
         document.addEventListener('DOMContentLoaded', () => {
@@ -34,8 +33,8 @@
     if ($data['showBlog'] ?? false) {
         $styles[] = 'components/blog';
     }
-    if (date('m-d') === '10-31' && !$data['showMentions']) {
-        $styles[] = 'components/halloween';
+    if ($data['seasonalEvent'] !== null) {
+        $styles[] = 'components/seasonal-event';
     }
     foreach ($styles as $style):
         $path = '/css/' . $style . '.css';
@@ -45,6 +44,11 @@
 </head>
 <body class="<?= $data['showMentions'] ? 'mentions-open' : (($data['showBlog'] ?? false) ? 'blog-open' : '') ?>">
 <?= $data['content'] ?>
-<script type="module" src="/js/app.js"></script>
+<?php
+if ($data['seasonalEvent'] !== null) {
+    require VIEW_PATH . '/partials/seasonal-event.php';
+}
+?>
+<script type="module" src="/js/app.js?v=<?= filemtime(PUBLIC_PATH . '/js/app.js') ?>"></script>
 </body>
 </html>

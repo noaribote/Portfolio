@@ -22,7 +22,6 @@ export default class ProjectsModel extends Observable {
                 if (!response.ok) break;
                 repos = await response.json();
             } catch {
-                // Une page indisponible ne doit pas annuler les descriptions déjà reçues.
                 break;
             }
             if (!Array.isArray(repos)) break;
