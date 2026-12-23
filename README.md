@@ -9,8 +9,6 @@
 
 [Voir le portfolio](https://www.noaribote.fr) · [Code source](https://github.com/noaribote/Portfolio) · [Me contacter](mailto:noaribotemoral@gmail.com)
 
-![Capture](public/assets/siteweb.png)
-
 </div>
 
 ---
@@ -33,14 +31,15 @@ Ce portfolio présente mon parcours, mes compétences, mes projets et mes centre
 
 ## Fonctionnalités
 
-- Présentation personnelle, CV et coordonnées.
-- Sélections musicales Spotify et carrousel de films et séries favoris.
-- Galerie de projets avec liens et affichage progressif.
-- Compétences, parcours professionnel et scolaire, avec filtres.
+- Présentation de ma recherche d’alternance, disponibilité, rythme et CV.
+- Projet principal [Noa_chid’s XMB](https://www.noachidxmb.xyz/) avec capture du catalogue, fiche technique et statistiques illustrées lorsqu’elles sont disponibles.
+- Galerie de huit autres réalisations. Quatre projets sont visibles au départ. Le bouton « Voir tous les projets » déclenche l’affichage progressif des suivants.
+- Parcours filtrable, exemples de compétences en pratique, domaines techniques dépliables et langues.
+- Sélection musicale Spotify et carrousel de films et séries dans « Un peu plus sur moi », puis coordonnées et réseaux sociaux.
 - Navigation adaptée aux écrans mobiles.
 - Page de mentions légales (`?display=mentions`).
 - Veille technologique sur les articles RSS du Journal du Hacker et de Developpez.com (`?display=blog`), filtrée par thèmes et triée par date.
-- Animation 3D temporaire pour les évennements.
+- Animation 3D pour Halloween.
 - Route JSON pour récupérer les informations publiques d’un dépôt GitHub.
 
 ## Stack technique
@@ -57,7 +56,7 @@ Ce portfolio présente mon parcours, mes compétences, mes projets et mes centre
 | Icônes | Font Awesome chargé depuis CDN |
 | Hébergement | Apache avec `mod_rewrite` et PHP ; `public/` est la racine web |
 
-Les lecteurs musicaux sont intégrés depuis Spotify. L’API GitHub est disponible via `GET /api/github/repositories/{repository}?username={owner}` ; elle renvoie le nom complet, la description et l’URL du dépôt. Le navigateur n’en dépend pas actuellement pour afficher la galerie.
+Les lecteurs musicaux sont intégrés depuis Spotify. La galerie interroge directement l’API publique de GitHub pour les descriptions. La route PHP documentée ci-dessous reste disponible pour consulter un dépôt individuel.
 
 ## Démarrage rapide
 
@@ -104,6 +103,35 @@ Les contenus des projets, compétences, expériences et formations sont stockés
 
 La configuration des chemins est dans `config/config.php`. Les contrôleurs coordonnent route et modèle, les modèles préparent les données et les vues produisent le HTML.
 
+### Présentation, parcours et compétences
+
+- `app/Views/partials/description.php` contient le texte brut commun à la présentation et à la méta-description. Le CV PDF est choisi avec `pdfCV` dans `data/settings.php`. En son absence, le lien ouvre `public/downloads/views/html/cv-developpeur.html`.
+- `data/experience.php` regroupe le parcours et les liens vers les projets. `data/media.php` définit la sélection musicale et l’ordre des affiches.
+- `data/skills.php` associe des exemples à des réalisations dans `skillExamples`, puis définit les langues dans `languages`. Les 123 compétences de `SkillsDomainesTechniques` sont réparties en 12 domaines. Les niveaux techniques restent dans les données, sans notation affichée.
+
+### Projets et descriptions GitHub
+
+Dans `data/projects.php`, `featuredProject` décrit XMB et `Projects` contient la galerie. La clé de chaque entrée de la galerie sert d’ancre aux liens internes. Indiquez le nom réel du dépôt dans `repo`, le nom de sa capture locale dans `image` et, le cas échéant, son adresse publique dans `site`. Les images se trouvent dans `public/assets/images/projects/`.
+
+PHP affiche d’abord le texte `intro` de chaque projet. À chaque chargement, `public/js/models/ProjectsModel.js` interroge [les dépôts publics de noaribote](https://api.github.com/users/noaribote/repos?per_page=100&page=1) par pages de 100. Le contrôleur et la vue mettent à jour les textes avec le champ `description` correspondant au nom du dépôt, sans tenir compte de la casse. Le texte local reste en place si JavaScript est désactivé, si la description est vide ou si GitHub est indisponible ou limite les requêtes.
+
+Dans `app/Views/partials/`, `featured-project.php` et `projects.php` partagent les vues `project-preview.php` et `project-details.php`. La capture ouvre le dépôt. « Fiche projet » déplie les champs locaux `stack` et `details`. « Lire le README » ouvre le document GitHub dans une fenêtre de lecture dont les styles sont dans `public/css/components/readme.css`.
+
+### Ajouter les captures de statistiques XMB
+
+Déposez des captures anonymisées dans le dossier correspondant. Ces images seront publiques.
+
+| Indicateur | Dossier depuis la racine du dépôt |
+| --- | --- |
+| 20 000+ visites mensuelles | `public/assets/images/projects/xmb-stats/visites/` |
+| 2 500+ membres actifs | `public/assets/images/projects/xmb-stats/membres/` |
+
+Chaque dossier accepte plusieurs fichiers PNG, JPG, JPEG ou WebP, y compris les extensions en majuscules et les noms avec espaces. Au rechargement, `app/Models/Portfolio.php` vérifie le format et les dimensions des images et ignore les fichiers invalides et les `.gitkeep`. Les captures se chargent à l’approche de la section et un clic ouvre l’original.
+
+Chaque indicateur apparaît dès qu’il possède une capture valide. Quand les deux dossiers sont vides, la section et le lien « Voir les statistiques » disparaissent.
+
+Vérifiez les chiffres affichés dans `data/projects.php`, sous `featuredProject` → `stats` → `visites` ou `membres`. Les champs `value` et `label` règlent la valeur et le libellé. Renseignez si possible la période (`period`), la source (`source`) et la définition d’un membre actif (`definition`). Les champs facultatifs laissés vides sont masqués. Les valeurs sont configurées manuellement, sans analyse automatique des chiffres dans les images.
+
 ## Structure du projet
 
 ```text
@@ -139,7 +167,7 @@ La configuration des chemins est dans `config/config.php`. Les contrôleurs coor
 │       ├── blog/                     # Veille technologique (?display=blog)
 │       ├── home/                     # Page d’accueil
 │       ├── mentions/                 # Mentions légales
-│       ├── partials/                 # Description et conteneur Halloween
+│       ├── partials/                 # Présentation, projets, parcours, compétences, intérêts et Halloween
 │       └── layout.php                # Document HTML partagé
 ├── public/                           # Seul document root à exposer
 │   ├── index.php                     # Contrôleur frontal et autoloader
@@ -147,7 +175,7 @@ La configuration des chemins est dans `config/config.php`. Les contrôleurs coor
 │   ├── assets/                       # Images, logos et modèle 3D
 │   ├── css/
 │   │   ├── base.css                  # Styles communs
-│   │   └── components/               # Composants CSS, dont blog.css
+│   │   └── components/               # Composants CSS, dont blog.css et readme.css
 │   ├── downloads/                    # CV et styles associés
 │   ├── error/                        # Pages d’erreur statiques
 │   ├── js/

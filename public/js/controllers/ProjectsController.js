@@ -3,13 +3,15 @@ import ProjectsView from '../views/ProjectsView.js';
 
 const view = new ProjectsView();
 const model = new ProjectsModel(view.projects.length);
-let started = false;
+if (view.descriptions.size) {
+    model.descriptions(view.descriptions.keys()).then((values) => view.renderDescriptions(values));
+}
+
 let scrollFrame = 0;
 
-const revealNextBatch = () => model.revealBatch();
 const checkViewport = () => {
-    if (started && model.hasMore && view.nextProjectTop(model.nextIndex) <= window.innerHeight + 300) {
-        revealNextBatch();
+    if (model.hasMore && view.lastVisibleBottom(model.nextIndex) <= window.innerHeight + 300) {
+        model.revealBatch();
     }
 };
 const scheduleCheck = () => {
@@ -20,12 +22,17 @@ const scheduleCheck = () => {
     });
 };
 
-model.subscribe((batch) => view.reveal(batch));
+model.subscribe((batch) => {
+    view.reveal(batch);
+    if (batch.done) {
+        window.removeEventListener('scroll', scheduleCheck);
+        window.removeEventListener('resize', scheduleCheck);
+    }
+});
 view.onStart(() => {
-    started = true;
     view.markStarted();
-    revealNextBatch();
     window.addEventListener('scroll', scheduleCheck, { passive: true });
     window.addEventListener('resize', scheduleCheck);
+    model.revealBatch();
     scheduleCheck();
 });

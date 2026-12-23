@@ -1,3 +1,1 @@
-Pratique le développement web depuis plus de 7 ans (autodidacte & entreprise).
-Compétent dans plusieurs domaines de l’informatique et de la relation client, avec plusieurs projets à mon actif.
-Recherche activement une alternance. 
+J’ai commencé à coder à 12 ans. Depuis, j’ai créé un site communautaire et lancé ma micro-entreprise. Étudiant à l’Institut G4 à Lyon, je cherche une alternance en développement web.

@@ -1,14 +1,14 @@
-footer:where(:not(.project-readme-footer)) {
+#contact {
     margin-top: 40px;
     background: var(--blue);
     position: relative;
-    bottom: 0; left: 0;
-    width: 100%; height: 480px;
+    width: 100%;
     overflow: hidden;
 }
 
-footer:where(:not(.project-readme-footer))::before {
+#contact::before {
   content: "";
+  pointer-events: none;
   position: absolute;
   width: 590px;
   height: 590px;
@@ -19,49 +19,62 @@ footer:where(:not(.project-readme-footer))::before {
   box-shadow: 0 0 0 35px #ffffff08,0 0 0 70px #ffffff05;
 }
 
-footer section#end {
-    position: absolute;
-    bottom: 0; left: 0;
-    width: 100%; height: 80px;
+#contact #end {
+    position: relative;
+    min-height: 80px;
     background: var(--papierClair);
 }
 
-footer h1 { color: var(--papierClair); }
-footer h1 em { color: #d9aab2; }
+.contact-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .88fr);
+    gap: clamp(48px, 12vw, 180px);
+    align-items: center;
+    padding-block: clamp(56px, 7vw, 85px);
+}
+#footerLEFT h2 {
+    color: var(--papierClair);
+    font: clamp(42px, 4.7vw, 60px)/.98 var(--serif);
+    letter-spacing: -.042em;
+}
+#footerLEFT h2 em { color: #d9aab2; }
 footer #footerLEFT p { color: var(--line); font: 11px var(--mono); line-height: 20px; margin: 20px 0; }
 
-#footerLEFT, #footerRIGHT {
-    position: absolute;
-    max-width: 40%;
-    justify-content: center;
-    margin-top: -80px;
-}
-#footerLEFT { left: 0; opacity: 0; transform: translateX(-20px); animation: appear-left .65s forwards; }
-#footerRIGHT { right: 0; opacity: 0; transform: translateX(20px); animation: appear-right .65s forwards; }
+
+#footerLEFT { left: 0; animation: appear-left var(--motion-duration) forwards var(--entrance-state, running); }
+#footerRIGHT { right: 0; animation: appear-right var(--motion-duration) forwards var(--entrance-state, running); }
 
 .footerBAS {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 18px max(6%, (100% - 1120px) / 2);
     font-size: 11px;
     font-family: var(--mono);
 }
+.footerBAS span:first-child, .footerBAS span:last-child { flex: 1; }
+.footerBAS span:last-child { text-align: right; }
+.footerBAS .style_buttons::before { content: "·"; margin-inline: 10px; }
 
-.footerBAS .style_buttons button {
+.footerBAS .style_buttons a {
+    text-decoration: none;
     background: transparent;
     color: var(--muted);
     font: 11px var(--mono);
     border: none;
-    transition: .05s ease-in-out;
+    transition: var(--motion-duration) ease-in-out;
 }
 
-.footerBAS .style_buttons button:hover {
+.footerBAS .style_buttons a:hover {
     color: var(--bordeaux);
     cursor: pointer;
 }
 
 .footerBAS img {
+    display: block;
     height: auto; width: 40px;
     border-radius: 50%;
-    position: absolute;
-    left: 0; top: calc(50% - 20px);
     border: 1px solid var(--line);
 }
 
@@ -73,9 +86,6 @@ footer #footerLEFT p { color: var(--line); font: 11px var(--mono); line-height: 
     text-decoration: none;
     font-size: 11px;
     color: var(--muted);
-    z-index: 5;
-    position: absolute;
-    right: 0;
 }
 
 #toTOPButton-footer:hover {
@@ -88,13 +98,13 @@ footer #footerLEFT p { color: var(--line); font: 11px var(--mono); line-height: 
     text-decoration: none;
     color: var(--papierFonce);
     font: 16px var(--serif);
-    transition: 0.05s ease-in-out;
+    transition: var(--motion-duration) ease-in-out;
     position: relative;
 }
 
 #footerRIGHT a address {
-    width: 600px;
-    display: flex;
+    overflow-wrap: anywhere;
+    margin-right: 22px;
 }
 
 #footerRIGHT a:not(.notd, .bannerPositionInstagram):hover {
@@ -103,7 +113,7 @@ footer #footerLEFT p { color: var(--line); font: 11px var(--mono); line-height: 
     transform: scale(1.1);
 } #footerRIGHT a:not(.notd, .bannerPositionInstagram):hover .description-blog { color: #fff; }
 
-a span {
+#footerRIGHT a span {
     position: absolute;
     right: 0;
 }
@@ -151,10 +161,34 @@ a span {
     border: none;
     transform: scale(1);
     text-decoration: none;
-    transition: 0.05s ease-in-out;
+    transition: var(--motion-duration) ease-in-out;
     width: min-content;
     display: block;
 } .footerButton:hover {
     cursor: pointer;
     transform: scale(1.03);
+}
+
+@media (max-width: 900px) {
+    .contact-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 42px;
+    }
+    #footerLEFT, #footerRIGHT { max-width: 460px; }
+    .footerBAS {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 18px;
+    }
+    .footerBAS span:first-child, .footerBAS .style_buttons::before { display: none; }
+    .footerBAS span:last-child { flex: none; }
+    #toTOPButton-footer { padding: 0; }
+}
+@media (max-width: 700px) {
+    #copyRightAnnee { flex-basis: 100%; text-align: center; }
+}
+@media (max-width: 370px) {
+    .description-blog { display: none; }
+    #footerRIGHT i { margin-inline: 8px; }
+    #footerRIGHT a { font-size: 15px; }
 }

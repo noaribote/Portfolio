@@ -1,78 +1,119 @@
 <?php
 
 return [
+    'featuredProject' => [
+        'name' => 'Noa_chid’s XMB',
+        'type' => 'Site communautaire',
+        'repo' => 'Noa_chids-XMB',
+        'image' => 'Noa_chids-XMB.webp',
+        'site' => 'https://www.noachidxmb.xyz/',
+        'intro' => 'Une plateforme pour trouver et télécharger des mods, des logiciels et des outils pour consoles.',
+        'story' => 'Quand on débute dans le modding, il faut d’abord trouver les fichiers compatibles avec sa console. J’ai donc organisé le catalogue par console et ajouté une recherche par mot-clé.',
+        'community' => 'J’ai aussi animé une communauté internationale sur Discord, où les joueurs échangent des conseils d’installation, et collaboré avec d’autres créateurs.',
+        'facts' => [
+            '853+' => 'ressources disponibles',
+            '2 500+' => 'membres sur le discord',
+        ],
+        'stack' => 'PHP 8.2 · JavaScript · Apache · Lozad',
+        'details' => 'Un contrôleur PHP génère 104 pages de contenu à partir de tableaux de données. Le routeur conserve les anciennes adresses pour que les liens partagés restent utilisables. JavaScript gère la recherche et Lozad diffère le chargement des images.',
+        'stats' => [
+            'visites' => [
+                'value' => '20 000+',
+                'label' => 'visites mensuelles',
+                'period' => '',
+                'source' => '',
+            ],
+            'membres' => [
+                'value' => '2 500+',
+                'label' => 'membres actifs',
+                'period' => '',
+                'source' => '',
+                'definition' => '',
+            ],
+        ],
+    ],
     'Projects' => [
-        "ALOUS FRANCE" => [
-            "Site sécurisé de mon entreprise de Développement WEB.",
-            "Application web",
-            2026,
-            "https://github.com/noaribote/ALOUS-FRANCE-website/raw/main/www/db/content/image/projects/image.png",
-            "https://github.com/noaribote/ALOUS-FRANCE-website",
-            "https://github.com/noaribote/ALOUS-FRANCE-website/blob/main/README.md"
+        'alous' => [
+            'name' => 'ALOUS FRANCE',
+            'type' => 'Micro-entreprise',
+            'year' => 2026,
+            'repo' => 'ALOUS-FRANCE-website',
+            'image' => 'ALOUS-FRANCE-website.png',
+            'site' => 'https://www.alous.fr/',
+            'intro' => 'Pour ma micro-entreprise, j’ai développé un générateur de devis et un espace où chaque client peut suivre ses demandes.',
+            'stack' => 'PHP · MySQL · PDO · JavaScript',
+            'details' => 'Le serveur relie les demandes de devis, leurs options et les commandes au compte du client. J’ai utilisé des requêtes préparées avec PDO. Avant de permettre un téléchargement, le serveur vérifie la session et la commande associée au fichier.',
         ],
-        "Instagram Data Viewer" => [
-            "Visualisateur, interpréteur et comparateur de données Meta (Instagram) sécurisé.",
-            "Application web",
-            2026,
-            "https://github.com/noaribote/Instagram-Data-Viewer/raw/main/public/web.png",
-            "https://github.com/noaribote/Instagram-Data-Viewer",
-            "https://github.com/noaribote/Instagram-Data-Viewer/blob/main/README.md"
+        'tplan' => [
+            'name' => 'tPlan',
+            'type' => 'Projet de formation',
+            'year' => 2026,
+            'repo' => 'tPlan',
+            'image' => 'tPlan.png',
+            'intro' => 'Avec mon équipe à l’Institut G4, j’ai développé une application qui réunit tâches, agenda et notes sur un tableau de bord personnalisable.',
+            'stack' => 'Electron · Node.js · JSON · API REST',
+            'details' => 'Nous avons séparé les données, les vues et les contrôleurs. L’interface communique avec le processus principal par IPC via contextBridge. Les tâches sont enregistrées localement en JSON. La synchronisation avec Google Sheets utilise OAuth 2.0 avec PKCE.',
         ],
-        "Arbor" => [
-            "Application web pour créer des arbres avec un UI personnalisé. Optimisé pour de la gestion de projet PBS & WBS. Gestion des requêtes sécurisée.",
-            "Application web",
-            2026,
-            "https://github.com/noaribote/Arbor/raw/main/image.png",
-            "https://github.com/noaribote/Arbor",
-            "https://github.com/noaribote/Arbor/blob/main/README.md"
+        'instagram' => [
+            'name' => 'Instagram Data Viewer',
+            'type' => 'Application locale',
+            'year' => 2026,
+            'repo' => 'Instagram-Data-Viewer',
+            'image' => 'Instagram-Data-Viewer.png',
+            'intro' => 'J’ai créé cet outil pour retrouver d’anciens messages et comparer les listes d’abonnés et d’abonnements d’une archive Instagram.',
+            'stack' => 'Node.js · IndexedDB · Electron · Playwright',
+            'details' => 'La version web importe un dossier ou un fichier ZIP et conserve l’archive et son index dans IndexedDB. La recherche parcourt les fichiers JSON. Sur ordinateur, Electron isole l’interface des accès aux fichiers et Playwright pilote Chromium pour la récupération de médias.',
         ],
-        "Noa_chid's XMB" => [
-            "Site de recherche et de téléchargement de mods polyvalent et sécurisé.",
-            "Site web",
-            2023,
-            "https://github.com/noaribote/Noa_chids-XMB/raw/main/image.webp",
-            "https://github.com/noaribote/Noa_chids-XMB",
-            "https://github.com/noaribote/Noa_chids-XMB/blob/main/README.md"
+        'arbor' => [
+            'name' => 'Arbor',
+            'type' => 'Application web',
+            'year' => 2026,
+            'repo' => 'Arbor',
+            'image' => 'Arbor.png',
+            'intro' => 'J’ai conçu Arbor pour décomposer un projet en tâches et en livrables dans un arbre interactif.',
+            'stack' => 'PHP 8.1 · SQLite · PDO · JavaScript',
+            'details' => 'Pour réorganiser un projet, on peut déplacer une branche et toutes ses sous-tâches par glisser-déposer. JavaScript gère les interactions et le serveur PHP enregistre automatiquement les changements dans une base SQLite via PDO.',
         ],
-        "ASF" => [
-            "Application de suivi des finances sécurisée.",
-            "Application",
-            2026,
-            "https://github.com/noaribote/ASF/raw/main/public/image.png",
-            "https://github.com/noaribote/ASF",
-            "https://github.com/noaribote/ASF/blob/main/README.md"
+        'chmod' => [
+            'name' => 'CHMOD Calculator',
+            'type' => 'Outil pédagogique',
+            'year' => 2026,
+            'repo' => 'chmod-calculator',
+            'image' => 'chmod-calculator.png',
+            'site' => 'https://chmod-calculator.netlify.app/',
+            'intro' => 'Un calculateur pour comprendre les permissions Linux et préparer une commande chmod.',
+            'stack' => 'HTML · CSS · JavaScript · Netlify',
+            'details' => 'Chaque case modifie les droits du propriétaire, du groupe ou des autres utilisateurs. Des modules JavaScript convertissent les permissions entre notations symbolique et octale dans le navigateur. Un terminal simulé permet d’essayer la commande.',
         ],
-        "CHMOD Calculator" => [
-            "Calculateur et conversions des permissions de la commande Linux CHMOD.",
-            "Site web",
-            2026,
-            "https://github.com/noaribote/chmod-calculator/raw/main/public/image.png",
-            "https://github.com/noaribote/chmod-calculator",
-            "https://github.com/noaribote/chmod-calculator/blob/main/README.md"
+        'asf' => [
+            'name' => 'ASF',
+            'type' => 'Application de bureau',
+            'year' => 2026,
+            'repo' => 'ASF',
+            'image' => 'ASF.png',
+            'intro' => 'J’ai développé cette application pour suivre mes finances personnelles et visualiser leur évolution.',
+            'stack' => 'Electron · Node.js · Chart.js · JSON',
+            'details' => 'L’interface lit et modifie les fichiers JSON locaux par l’intermédiaire d’un script de préchargement et de messages IPC. Chart.js trace les graphiques. Pour Windows, electron-builder produit un installateur NSIS.',
         ],
-        "MW4 Concept" => [
-            "Concept d’interface pour le menu du jeu Call of Duty MODERN WARFARE 4.",
-            "Application",
-            2026,
-            "https://github.com/noaribote/mw4-menu/raw/main/public/image.png",
-            "https://github.com/noaribote/mw4-menu",
-            "https://github.com/noaribote/mw4-menu/blob/main/README.md"
+        'mw4' => [
+            'name' => 'MW4 Concept',
+            'type' => 'Prototype d’interface',
+            'year' => 2026,
+            'repo' => 'mw4-menu',
+            'image' => 'mw4-menu.png',
+            'intro' => 'J’ai imaginé un menu inspiré de Call of Duty pour explorer la navigation en plein écran.',
+            'stack' => 'Electron · JavaScript · WebM · Opus',
+            'details' => 'Le prototype simule la sélection des modes de jeu. JavaScript coordonne les transitions entre écrans et les sons au survol et au clic. Les menus combinent vidéos WebM et MP4, images WebP et effets audio Opus.',
         ],
-        "tPlan" => [
-            "Application de gestion de tâches sécurisée.",
-            "Application",
-            2026,
-            "https://github.com/noaribote/tPlan/raw/main/public/app.png",
-            "https://github.com/noaribote/tPlan",
-            "https://github.com/noaribote/tPlan/blob/main/README.md"
+        'twd' => [
+            'name' => 'The Walking Dead Universe',
+            'type' => 'Site vitrine',
+            'year' => 2024,
+            'repo' => 'TheWalkingDead-Universe',
+            'image' => 'TheWalkingDead-Universe.png',
+            'intro' => 'J’ai réuni huit séries sur une page qui se parcourt au doigt ou à la molette.',
+            'stack' => 'PHP · JavaScript · Python · FFmpeg',
+            'details' => 'PHP génère les sections à partir d’un tableau. JavaScript détecte les gestes tactiles et la molette et ne charge que les vidéos de la section active. Pour réduire leur poids, j’ai écrit un script Python qui utilise FFmpeg pour les convertir en WebM de 320 pixels de haut.',
         ],
-        "The Walking Dead Universe" => [
-            "Site one-page factice présentant les différentes séries de l'univers de The Walking Dead et expérimentant le 'touch' et l'optimisation. Inlcus un outil de compression webm spécifique.",
-            "Site web",
-            2024,
-            "https://github.com/noaribote/TheWalkingDead-Universe/raw/main/public/capture.png",
-            "https://github.com/noaribote/TheWalkingDead-Universe",
-            "https://github.com/noaribote/TheWalkingDead-Universe/blob/main/README.md"
-        ]
-    ]
+    ],
 ];

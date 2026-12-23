@@ -6,7 +6,7 @@
                 <h4>Noa RIBOTE</h4>
                 <p><i class="fa-regular fa-circle-dot"></i>&nbsp;Veille informatique</p>
             </div>
-            <a class="blog-back" href="<?= (strpos($_SERVER['HTTP_HOST'], 'www.') === 0) ? 'https://www.noaribote.fr' : 'https://noaribote.fr' ?>">Retour <i class="fa-regular fa-share-from-square"></i></a>
+            <a class="blog-back" href="/">Retour <i class="fa-regular fa-share-from-square"></i></a>
         </nav>
     </header>
     <section class="blog-content" aria-labelledby="blog-title">

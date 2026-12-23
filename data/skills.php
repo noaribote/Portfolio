@@ -1,7 +1,14 @@
 <?php
 
 return [
-    'Skills' => ["Autonome", "Responsable", "À l'écoute", "Attentif", "Soigneux", "Assidu", "Souriant", "Passioné", "Curieux"],
+    'skillExamples' => [
+        ['Interface web', 'HTML, CSS, JavaScript, UI / UX, Font Awesome', 'alous'],
+        ['Développement côté serveur', 'PHP 8.2+, SQLite, PostgreSQL', 'arbor'],
+        ['Applications de bureau', 'Electron, Node.js', 'asf'],
+        ['Traitement de données', 'JSON, recherche et comparaison', 'instagram'],
+        ['Travail en équipe', 'Git, GitHub, Gantt, PBS / WBS', 'tplan'],
+    ],
+    'languages' => ['Français (langue maternelle)', 'Anglais (B2+)', 'Espagnol (A1+)'],
     'SkillsDomainesTechniques' => [
         "Architecture & Pratiques" => [
             ["name" => "Architecture MVC", "level" => 1],
@@ -83,7 +90,7 @@ return [
             ["name" => "Windows 10, 11", "level" => 0],
             ["name" => "Android", "level" => 0],
             ["name" => "Linux (Ubuntu, Debian)", "level" => 1],
-            ["name" => "macOS", "level" => 3],
+            ["name" => "MacOS", "level" => 3],
             ["name" => "APACHE", "level" => 2],
             ["name" => "Oracle VirtualBox", "level" => 0],
             ["name" => "WSL", "level" => 3],
