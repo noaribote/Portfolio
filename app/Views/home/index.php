@@ -5,9 +5,6 @@
 <?php elseif ($data['showBlog']): ?>
     <?php require VIEW_PATH . '/blog/index.php'; ?>
 <?php else:
-    if (date('m-d') === '10-31') {
-        require VIEW_PATH . '/partials/halloween.php';
-    }
     $safe = static fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
     $githubUrl = static fn(array $project) => 'https://github.com/noaribote/' . $project['repo'];
 ?>

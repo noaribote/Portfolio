@@ -42,6 +42,7 @@ Ce portfolio présente mon parcours, mes compétences, mes projets et mes centre
 - Page de mentions légales (`?display=mentions`).
 - Veille technologique sur les articles RSS du Journal du Hacker et de Developpez.com (`?display=blog`), filtrée par thèmes et triée par date.
 - Animation 3D d’Halloween le 31 octobre, selon la date du serveur PHP.
+- Du 20 au 27 décembre inclus, sept cadeaux 3D tombent à l’ouverture de l’accueil, avec 300 ms entre chaque départ. Chaque cadeau tourne sur les axes X et Y à son propre rythme. Le mode de réduction des animations limite les rotations et supprime les mouvements latéraux.
 - Route JSON pour récupérer les informations publiques d’un dépôt GitHub.
 
 ## Stack technique
@@ -54,7 +55,7 @@ Ce portfolio présente mon parcours, mes compétences, mes projets et mes centre
 | Vues | PHP et HTML, avec layout partagé |
 | Client | Modules JavaScript pour la navigation, le carrousel, les projets, le lecteur de README et les filtres du parcours |
 | Styles | CSS dans `portfolio/css/`, organisé en base et composants |
-| Animation 3D d’Halloween | Three.js, FBXLoader et modèle FBX |
+| Animations 3D d’Halloween et de Noël | Three.js et FBXLoader en local, rendu WebGL 2 ou SVG en secours |
 | Icônes | Font Awesome chargé depuis CDN |
 | Hébergement | Apache avec `mod_rewrite` et PHP (racine web dans `portfolio/`) |
 
@@ -67,7 +68,7 @@ La galerie affiche d’abord les introductions de `data/projects.php`. Le naviga
 - PHP 8 ou plus récent en ligne de commande. Aucune base de données ni installation via Composer ou npm n’est nécessaire.
 - Un navigateur récent.
 - Python 3 (pour récupérer et mettre en cache les flux RSS de la page de veille).
-- Une connexion Internet pour les ressources tierces (Spotify, Font Awesome, GitHub, Marked et Three.js).
+- Une connexion Internet pour Spotify, Font Awesome, GitHub et Marked. Les animations saisonnières utilisent les fichiers locaux.
 
 ### Lancer en local
 
@@ -110,6 +111,24 @@ Les contenus des projets, compétences, expériences et formations sont stockés
 - **Projets** — Dans `data/projects.php`, modifiez `featuredProject` pour le projet à la une et `Projects` pour la galerie. Placez les captures dans `portfolio/assets/images/projects/`.
 - **Statistiques XMB** — Renseignez les chiffres dans `featuredProject.stats` et ajoutez des captures anonymisées au format PNG, JPEG ou WebP dans les sous-dossiers `visites/` et `membres/` de `portfolio/assets/images/projects/xmb-stats/`. Seuls les indicateurs avec une capture valide apparaissent.
 
+### Événements saisonniers
+
+Sur l’accueil, `HomeController` demande à [SeasonalEvent.php](app/Models/SeasonalEvent.php) quel événement correspond à la date du serveur PHP. Pour changer les dates, modifiez uniquement ce modèle. Le blog et les mentions légales ne chargent aucune animation.
+
+Lorsqu’un événement est actif, `layout.php` charge le style commun et la vue [seasonal-event.php](app/Views/partials/seasonal-event.php). [SeasonalEventController.js](portfolio/js/controllers/SeasonalEventController.js) charge la scène sélectionnée, adapte le rendu à l’écran et libère les ressources à la fin. Le calque fixe laisse passer les clics et le défilement.
+
+| Événement | Scène JavaScript | Modèles dans `portfolio/assets/models/` |
+| --- | --- | --- |
+| Halloween | [halloween.js](portfolio/js/views/events/halloween.js) | `RunningZombie3D.fbx` |
+| Noël | [christmas.js](portfolio/js/views/events/christmas.js) | `presents/present.fbx`, `presents/present-reverse.fbx` et `presents/present-noel.fbx` |
+
+Le fichier partagé dans `portfolio/js/vendor/` est livré avec le site. Pour le reconstruire, exécutez les commandes suivantes depuis la racine du dépôt en remplaçant `CHEMIN_TEMP` par un dossier de travail vide hors du dépôt. Cette étape facultative nécessite Node.js et npm.
+
+```sh
+npm install --prefix CHEMIN_TEMP three@0.170.0 fflate@0.8.2 esbuild@0.25.12
+node scripts/build-events.cjs CHEMIN_TEMP
+```
+
 ## Structure du projet
 
 ```text
@@ -127,6 +146,7 @@ Les contenus des projets, compétences, expériences et formations sont stockés
 │   └── skills.php                    # Compétences
 ├── scripts/
 │   ├── .htaccess                     # Accès direct interdit
+│   ├── build-events.cjs              # Reconstruction du module Three.js partagé
 │   ├── news_feed.py                  # Récupération, filtrage et cache des flux RSS
 │   └── refresh_news.php              # Actualisation CLI conditionnelle du cache RSS
 ├── app/
@@ -141,17 +161,18 @@ Les contenus des projets, compétences, expériences et formations sont stockés
 │   ├── Models/
 │   │   ├── GitHubApi.php             # Appel à l’API GitHub
 │   │   ├── NewsFeed.php              # Chargement des articles de la veille
-│   │   └── Portfolio.php             # Assemblage des données du portfolio
+│   │   ├── Portfolio.php             # Assemblage des données du portfolio
+│   │   └── SeasonalEvent.php         # Calendrier des événements
 │   └── Views/
 │       ├── blog/                     # Veille technologique (?display=blog)
 │       ├── home/                     # Page d’accueil
 │       ├── mentions/                 # Mentions légales
-│       ├── partials/                 # Sections de l’accueil et animation Halloween
+│       ├── partials/                 # Sections de l’accueil et calque saisonnier
 │       └── layout.php                # Document HTML partagé
 ├── portfolio/                        # Seule racine web à exposer
 │   ├── index.php                     # Contrôleur frontal et autoloader
 │   ├── .htaccess                     # Réécritures, HTTPS et pages d’erreur Apache
-│   ├── assets/                       # Images, logos et modèle 3D
+│   ├── assets/                       # Images, logos et modèles 3D
 │   ├── css/
 │   │   ├── base.css                  # Styles communs
 │   │   └── components/               # Composants CSS, dont blog.css
@@ -161,9 +182,9 @@ Les contenus des projets, compétences, expériences et formations sont stockés
 │   │   ├── app.js                    # Entrée des modules client
 │   │   ├── core/                     # Observable
 │   │   ├── controllers/              # Orchestration des interactions
-│   │   ├── events/                   # Événement 3D Halloween
 │   │   ├── models/                   # État client
-│   │   └── views/                    # Rendu et hooks DOM
+│   │   ├── vendor/                   # Bibliothèques tierces des deux animations
+│   │   └── views/                    # Vues DOM et scènes 3D dans events/
 │   ├── robots.txt
 │   └── sitemap.xml
 ├── LICENSE

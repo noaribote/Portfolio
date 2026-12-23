@@ -7,6 +7,8 @@ namespace App\Controllers;
 use App\Core\Controller;
 use App\Models\Portfolio;
 use App\Models\NewsFeed;
+use App\Models\SeasonalEvent;
+use DateTimeImmutable;
 
 final class HomeController extends Controller
 {
@@ -16,6 +18,9 @@ final class HomeController extends Controller
         $data['description'] = trim(file_get_contents(VIEW_PATH . '/partials/description.php'));
         $data['showMentions'] = $showMentions;
         $data['showBlog'] = $showBlog;
+        $data['seasonalEvent'] = $showMentions || $showBlog
+            ? null
+            : SeasonalEvent::forDate(new DateTimeImmutable());
         $data['blogArticles'] = $showBlog ? NewsFeed::articles() : [];
         ob_start();
         $this->render('home/index', $data);

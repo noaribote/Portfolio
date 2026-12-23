@@ -1,0 +1,20 @@
+.seasonal-event {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: clip;
+    pointer-events: none;
+    user-select: none;
+    z-index: 9999;
+}
+
+.seasonal-event > * {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    user-select: none;
+    background: transparent !important;
+}

@@ -66,7 +66,6 @@ export default class ProjectReadmeView {
         const template = document.createElement('template');
         template.innerHTML = html;
         template.content.querySelectorAll('script, iframe, object, embed, form, style, link, meta, base, svg, math').forEach((node) => node.remove());
-        // Le titre du dialogue est un h2. Les titres du document commencent au niveau suivant.
         template.content.querySelectorAll('h1, h2, h3, h4, h5').forEach((heading) => {
             const level = Math.min(6, Number(heading.tagName.slice(1)) + 2);
             const nested = document.createElement(`h${level}`);
