@@ -1,8 +1,8 @@
-public/public/
+portfolio/public/
 
-public/downloads/*
-!public/downloads/assets/
-!public/downloads/views/
+portfolio/downloads/*
+!portfolio/downloads/assets/
+!portfolio/downloads/views/
 
 test/
 TODO.txt

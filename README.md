@@ -1,204 +1,148 @@
-﻿<div align="center">
+# Portfolio de Noa Ribote
 
-# 🌐 Portfolio de Noa Ribote
+Développeur web full-stack et étudiant à Lyon, je présente ici ma recherche d’alternance, les projets que j’ai réalisés et les compétences que j’y ai mises en pratique.
 
-**Portfolio personnel présentant mes projets, compétences, centres d’intérêt et parcours.**
+[Voir le portfolio](https://noaribote.fr/) · [Lire la veille informatique](https://noaribote.fr/?display=blog) · [GitHub](https://github.com/noaribote/Portfolio) · [Me contacter](mailto:noaribotemoral@gmail.com)
 
-![PHP](https://img.shields.io/badge/PHP-8%2B-777BB4)
-![Statut](https://img.shields.io/badge/statut-en%20ligne-brightgreen)
+## Découvrir le site
 
-[Voir le portfolio](https://www.noaribote.fr) · [Code source](https://github.com/noaribote/Portfolio) · [Me contacter](mailto:noaribotemoral@gmail.com)
+- **Projets** — [Noa_chid’s XMB](https://www.noachidxmb.xyz/) ouvre la sélection, suivi de huit autres réalisations. La galerie affiche d’abord quatre projets. « Voir tous les projets » en révèle deux de plus, puis les suivants apparaissent par deux au défilement.
+- **Parcours** — La chronologie permet de filtrer les expériences web, les formations et certifications, ou les autres expériences. Les exemples de compétences renvoient aux dépôts correspondants.
+- **Centres d’intérêt** — La sélection musicale s’écoute dans des lecteurs Spotify et les affiches de films et séries défilent dans un carrousel.
+- **Veille informatique** — Le blog regroupe des articles du Journal du Hacker et de Developpez.com, avec un lien vers chaque publication originale.
+- **Halloween** — Le 31 octobre, selon la date du serveur PHP, l’accueil charge une animation 3D avec Three.js et le modèle `RunningZombie3D.fbx`.
 
-</div>
+## Démarrage local
 
----
+PHP 8 avec son interface en ligne de commande suffit pour lancer le site. Les données sont des tableaux PHP. Il n’y a ni base de données à initialiser, ni dépendances Composer ou npm à installer. Python 3 sert uniquement à [actualiser la veille](#veille-rss).
 
-## Sommaire
-
-- [Pourquoi ce projet ?](#pourquoi-ce-projet-)
-- [Fonctionnalités](#fonctionnalités)
-- [Stack technique](#stack-technique)
-- [Démarrage rapide](#démarrage-rapide)
-- [Utilisation](#utilisation)
-- [Structure du projet](#structure-du-projet)
-- [Publication](#publication)
-- [Licence](#licence)
-- [Auteur](#auteur)
-
-## Pourquoi ce projet ?
-
-Ce portfolio présente mon parcours, mes compétences, mes projets et mes centres d’intérêt dans un même espace.
-
-## Fonctionnalités
-
-- Présentation de ma recherche d’alternance, disponibilité, rythme et CV.
-- Projet principal [Noa_chid’s XMB](https://www.noachidxmb.xyz/) avec capture du catalogue, fiche technique et statistiques illustrées lorsqu’elles sont disponibles.
-- Galerie de huit autres réalisations. Quatre projets sont visibles au départ. Le bouton « Voir tous les projets » déclenche l’affichage progressif des suivants.
-- Parcours filtrable, exemples de compétences en pratique, domaines techniques dépliables et langues.
-- Sélection musicale Spotify et carrousel de films et séries dans « Un peu plus sur moi », puis coordonnées et réseaux sociaux.
-- Navigation adaptée aux écrans mobiles.
-- Page de mentions légales (`?display=mentions`).
-- Veille technologique sur les articles RSS du Journal du Hacker et de Developpez.com (`?display=blog`), filtrée par thèmes et triée par date.
-- Animation 3D pour Halloween.
-- Route JSON pour récupérer les informations publiques d’un dépôt GitHub.
-
-## Stack technique
-
-| Partie | Technologies et organisation |
-| --- | --- |
-| Architecture | MVC (Modèle-Vue-Contrôleur) |
-| Serveur | PHP, routeur maison, contrôleur frontal et autoloader maison |
-| Données | Tableaux PHP retournés par les fichiers sous `data/`, chargés en lecture seule par `DataStore` |
-| Vues | PHP et HTML, avec layout partagé |
-| Client | JavaScript en modules ES ; contrôleurs et vues séparés pour projets et filtres de parcours |
-| Styles | CSS dans `public/css/`, organisé en base et composants |
-| Animation 3D d’Halloween | Three.js, FBXLoader et modèle FBX |
-| Icônes | Font Awesome chargé depuis CDN |
-| Hébergement | Apache avec `mod_rewrite` et PHP ; `public/` est la racine web |
-
-Les lecteurs musicaux sont intégrés depuis Spotify. La galerie interroge directement l’API publique de GitHub pour les descriptions. La route PHP documentée ci-dessous reste disponible pour consulter un dépôt individuel.
-
-## Démarrage rapide
-
-### Prérequis
-
-- PHP 8 ou plus récent (le code utilise notamment les fonctions `str_starts_with` et les types stricts).
-- Un navigateur récent.
-- Python 3 (pour récupérer et mettre en cache les flux RSS de la page de veille).
-- Une connexion Internet pour les ressources tierces (Spotify, Font Awesome et API GitHub).
-
-### Lancer en local
-
-Depuis la racine du dépôt, lancez le serveur de développement en exposant `public/` :
+Depuis la racine du dépôt, lancez le serveur de développement.
 
 ```sh
-php -S localhost:8000 -t public
+php -S 127.0.0.1:18765 -t portfolio
 ```
 
-Ouvrez <http://localhost:8000>. Les mentions légales sont accessibles à <http://localhost:8000/?display=mentions>.
+Sous Windows avec XAMPP, si `php` est absent du `PATH`, remplacez-le par `C:\xampp\php\php.exe` dans les commandes.
 
-### Actualisation de la veille RSS
+| Page | Adresse locale |
+| --- | --- |
+| Accueil | [127.0.0.1:18765](http://127.0.0.1:18765/) |
+| Veille informatique | [/?display=blog](http://127.0.0.1:18765/?display=blog) |
+| Mentions légales | [/?display=mentions](http://127.0.0.1:18765/?display=mentions) |
 
-Le blog lit un cache local valable 8 heures : les visites du site ne contactent pas les flux RSS. Pour initialiser le cache, lancez une fois depuis la racine du projet :
+Le serveur intégré de PHP ignore `.htaccess`. Les redirections HTTPS et les pages d’erreur Apache se vérifient sur un serveur Apache.
+
+## Organisation du code
+
+Le site suit une architecture MVC. [portfolio/index.php](portfolio/index.php) charge la configuration, enregistre l’autoloader des classes `App` et transmet la requête au [routeur](app/Core/Router.php). Les chemins `/`, `/index` et `/index.php` utilisent le même contrôleur. Le paramètre `display` sélectionne la vue.
+
+| Emplacement | Rôle |
+| --- | --- |
+| [config/config.php](config/config.php) | Chemins absolus de l’application, des vues, des données et de la racine web |
+| [app/Core/](app/Core/) | Routage, rendu et chargement des jeux de données par `DataStore` |
+| [app/Controllers/](app/Controllers/) | Pages HTML avec `HomeController` et réponses JSON avec `GitHubController` |
+| [app/Models/](app/Models/) | Préparation du portfolio, lecture de la veille et requêtes GitHub |
+| [app/Views/](app/Views/) | Gabarit commun `layout.php`, pages et sections réutilisables dans `partials/` |
+| [data/](data/) | Contenus PHP et cache de la veille dans `cache/` |
+| [scripts/](scripts/) | Lancement de la collecte RSS et traitement des articles |
+| [portfolio/](portfolio/) | Racine web, images, modèle 3D, téléchargements, pages d’erreur, `robots.txt` et `sitemap.xml` |
+| [portfolio/css/](portfolio/css/) | Styles communs et composants. Le gabarit ajoute la date de modification à chaque URL CSS |
+| [portfolio/js/](portfolio/js/) | Modules JavaScript chargés par `app.js` pour la navigation, le carrousel, les filtres, les projets et le lecteur de README |
+
+## Mettre à jour le contenu
+
+| Contenu | Fichier et champs |
+| --- | --- |
+| Présentation et méta-description | [description.php](app/Views/partials/description.php) contient le texte brut partagé |
+| Disponibilité, rythme d’alternance et coordonnées | [home/index.php](app/Views/home/index.php) |
+| CV et dimensions des lecteurs Spotify | [settings.php](data/settings.php) — `pdfCV`, `SpotifyWidth`, `SpotifyHeight` |
+| Projets | [projects.php](data/projects.php) — `featuredProject` et `Projects` |
+| Parcours | [experience.php](data/experience.php) — `jobs`, `examens` et `autreJobs` |
+| Compétences et langues | [skills.php](data/skills.php) — `skillExamples`, `SkillsDomainesTechniques` et `languages`. Seuls les noms des compétences techniques sont affichés |
+| Musique et classement des films et séries | [media.php](data/media.php) — `SpotifyMusics` et `Movies`. Les affiches suivent l’ordre du tableau |
+
+### Publier le CV
+
+1. Renseignez la date du fichier dans `data/settings.php` au format `JJ-MM-AA`.
+2. Déposez le PDF dans `portfolio/downloads/` en respectant exactement le nom attendu, y compris les deux tirets après `RIBOTE`. **Les PDF sont ignorés par Git** et doivent être transférés séparément lors du déploiement.
+3. Vérifiez le lien « Consulter mon CV » sur l’accueil et ouvrez directement le PDF.
+
+Pour `pdfCV = 01-12-26`, le fichier attendu est `portfolio/downloads/RIBOTE--MORAL_Noa_CV_01-12-26.pdf`. Son [URL publique](https://noaribote.fr/downloads/RIBOTE--MORAL_Noa_CV_01-12-26.pdf) commence par `/downloads/`.
+
+[Portfolio.php](app/Models/Portfolio.php) vérifie la présence du fichier avec `is_file()` sous `PUBLIC_PATH`. Si le test échoue, le bouton ouvre [la version HTML](portfolio/downloads/views/html/cv-developpeur.html). Si l’URL directe du PDF fonctionne mais que le bouton ouvre le HTML, comparez la racine web d’Apache avec `PUBLIC_PATH`, puis vérifiez la date déployée et la casse du nom de fichier.
+
+### Ajouter un projet
+
+Dans `Projects`, choisissez une clé unique. Elle sert d’identifiant HTML et de référence dans `skillExamples`. Conservez les clés déjà utilisées par le parcours et les compétences.
+
+- Renseignez `name`, `type`, `year`, `repo` et `intro`. Le champ `repo` désigne le dépôt sous le compte GitHub `noaribote`.
+- Placez la capture dans `portfolio/assets/images/projects/` et indiquez son nom avec extension dans `image`. Un clic sur la capture ouvre le dépôt.
+- Complétez `stack` et `details` pour « Fiche projet ». Le champ facultatif `site` active « Visiter le site ».
+
+PHP affiche d’abord `intro`. Le navigateur interroge ensuite l’API GitHub par pages de 100 dépôts et remplace chaque introduction si une description existe. En cas d’indisponibilité ou de limite de requêtes, les textes locaux restent visibles.
+
+Le lien « Informations » cible `README.md` à la racine de la branche `main`. Avec JavaScript, le lecteur télécharge le Markdown depuis `raw.githubusercontent.com` et l’affiche dans une boîte de dialogue avec Marked, chargé depuis jsDelivr. Un lien permet aussi de consulter le fichier sur GitHub.
+
+### Illustrer les statistiques XMB
+
+Les chiffres sous la capture principale viennent de `featuredProject.facts`. La section détaillée utilise `featuredProject.stats` et les captures suivantes.
+
+| Indicateur | Dossier des captures |
+| --- | --- |
+| Visites mensuelles | `portfolio/assets/images/projects/xmb-stats/visites/` |
+| Membres actifs | `portfolio/assets/images/projects/xmb-stats/membres/` |
+
+Déposez des captures anonymisées au format PNG, JPEG ou WebP. Elles sont publiques. PHP vérifie le format et les dimensions de chaque fichier. Un indicateur apparaît dès qu’il possède une image valide. Sans capture valide, la section et le lien « Voir les statistiques » disparaissent.
+
+Saisissez les chiffres et les libellés dans `value` et `label`. Les champs facultatifs `period`, `source` et `definition` précisent leur contexte. Les valeurs sont mises à jour manuellement.
+
+## Veille RSS
+
+À l’ouverture de `/?display=blog`, [NewsFeed.php](app/Models/NewsFeed.php) lit `data/cache/news.json`. Si le cache manque ou date de plus de huit heures, PHP tente de lancer le script d’actualisation, puis relit le cache. Cette requête peut donc prendre plus de temps.
+
+Pour initialiser le cache ou vérifier son actualisation depuis la racine du dépôt, lancez la commande suivante.
 
 ```sh
 php scripts/refresh_news.php
 ```
 
-Sur le serveur, planifiez cette commande avec le cron système toutes les 8 heures (par exemple `0 */8 * * *`). Le script PHP vérifie lui-même l’âge du cache et utilise un verrou pour ignorer les exécutions concurrentes. Python 3 doit être installé. La variable d’environnement `PYTHON_BINARY` permet de préciser son exécutable si nécessaire.
+- [refresh_news.php](scripts/refresh_news.php) fonctionne en ligne de commande, vérifie l’âge du cache et utilise `news-refresh.lock` pour éviter deux collectes simultanées. La commande respecte le délai de huit heures.
+- [news_feed.py](scripts/news_feed.py) utilise la bibliothèque standard de Python 3. Il filtre les articles des 30 derniers jours par mots-clés, élimine les doublons par URL et conserve jusqu’à 60 articles, du plus récent au plus ancien. Si la collecte ne renvoie aucun article, il reprend les articles en cache.
+- Le processus de collecte doit pouvoir écrire dans `data/cache/`, accéder aux deux flux et exécuter Python via `exec()`. Le script cherche `python` sous Windows et `python3` ailleurs. La variable d’environnement `PYTHON_BINARY` permet de préciser le chemin de l’exécutable.
 
-Le serveur intégré de PHP n’applique pas le fichier `public/.htaccess`. Utilisez Apache avec `mod_rewrite` pour vérifier la réécriture, les redirections HTTPS et les pages d’erreur configurées pour la production.
+Si PHP côté web ne dispose pas de `exec()` ou si `PHP_BINARY` ne désigne pas PHP CLI, planifiez la commande avec cron. Par exemple, cette tâche vérifie le cache chaque heure. Adaptez les deux chemins au serveur.
 
-### Route GitHub
-
-```text
-GET /api/github/repositories/{repository}?username={owner}
+```cron
+0 * * * * /usr/bin/php /chemin/du/depot/scripts/refresh_news.php
 ```
 
-`username` est facultatif et vaut `noaribote` par défaut. La route appelle l’API publique GitHub : un `GITHUB_TOKEN` peut être fourni dans l’environnement pour l’authentification. En cas d’échec amont, la route répond avec une erreur JSON et le statut 502.
+## API GitHub
 
-## Utilisation
+La route PHP permet de consulter un dépôt individuel. La galerie effectue ses propres requêtes depuis le navigateur.
 
-Les contenus des projets, compétences, expériences et formations sont stockés sous forme de tableaux PHP dans `data/`. Pour modifier ces contenus, éditez le fichier de jeu de données concerné en conservant ses clés et son format. Ces fichiers sont chargés par `app/Core/DataStore.php` et sont en lecture seule depuis l’application.
+```http
+GET /api/github/repositories/Portfolio?username=noaribote
+```
 
-La configuration des chemins est dans `config/config.php`. Les contrôleurs coordonnent route et modèle, les modèles préparent les données et les vues produisent le HTML.
+Remplacez `Portfolio` par le nom du dépôt. Le paramètre facultatif `username` vaut `noaribote` par défaut. [GitHubApi.php](app/Models/GitHubApi.php) utilise `file_get_contents()` en HTTPS avec un délai de cinq secondes. PHP doit autoriser les URL distantes via `allow_url_fopen`. La variable d’environnement facultative `GITHUB_TOKEN` est utilisée côté serveur uniquement.
 
-### Présentation, parcours et compétences
-
-- `app/Views/partials/description.php` contient le texte brut commun à la présentation et à la méta-description. Le CV PDF est choisi avec `pdfCV` dans `data/settings.php`. En son absence, le lien ouvre `public/downloads/views/html/cv-developpeur.html`.
-- `data/experience.php` regroupe le parcours et les liens vers les projets. `data/media.php` définit la sélection musicale et l’ordre des affiches.
-- `data/skills.php` associe des exemples à des réalisations dans `skillExamples`, puis définit les langues dans `languages`. Les 123 compétences de `SkillsDomainesTechniques` sont réparties en 12 domaines. Les niveaux techniques restent dans les données, sans notation affichée.
-
-### Projets et descriptions GitHub
-
-Dans `data/projects.php`, `featuredProject` décrit XMB et `Projects` contient la galerie. La clé de chaque entrée de la galerie sert d’ancre aux liens internes. Indiquez le nom réel du dépôt dans `repo`, le nom de sa capture locale dans `image` et, le cas échéant, son adresse publique dans `site`. Les images se trouvent dans `public/assets/images/projects/`.
-
-PHP affiche d’abord le texte `intro` de chaque projet. À chaque chargement, `public/js/models/ProjectsModel.js` interroge [les dépôts publics de noaribote](https://api.github.com/users/noaribote/repos?per_page=100&page=1) par pages de 100. Le contrôleur et la vue mettent à jour les textes avec le champ `description` correspondant au nom du dépôt, sans tenir compte de la casse. Le texte local reste en place si JavaScript est désactivé, si la description est vide ou si GitHub est indisponible ou limite les requêtes.
-
-Dans `app/Views/partials/`, `featured-project.php` et `projects.php` partagent les vues `project-preview.php` et `project-details.php`. La capture ouvre le dépôt. « Fiche projet » déplie les champs locaux `stack` et `details`. « Lire le README » ouvre le document GitHub dans une fenêtre de lecture dont les styles sont dans `public/css/components/readme.css`.
-
-### Ajouter les captures de statistiques XMB
-
-Déposez des captures anonymisées dans le dossier correspondant. Ces images seront publiques.
-
-| Indicateur | Dossier depuis la racine du dépôt |
+| Statut | Réponse JSON |
 | --- | --- |
-| 20 000+ visites mensuelles | `public/assets/images/projects/xmb-stats/visites/` |
-| 2 500+ membres actifs | `public/assets/images/projects/xmb-stats/membres/` |
+| `200` | `full_name`, `description` et `html_url` |
+| `400` | Paramètre rejeté par le contrôleur |
+| `502` | Impossible de récupérer les informations du dépôt |
 
-Chaque dossier accepte plusieurs fichiers PNG, JPG, JPEG ou WebP, y compris les extensions en majuscules et les noms avec espaces. Au rechargement, `app/Models/Portfolio.php` vérifie le format et les dimensions des images et ignore les fichiers invalides et les `.gitkeep`. Les captures se chargent à l’approche de la section et un clic ouvre l’original.
+Le routeur accepte uniquement les requêtes `GET`. Il redirige les autres méthodes vers `/error/405.html` et les chemins inconnus vers `/error/404.html` avec le statut `302`.
 
-Chaque indicateur apparaît dès qu’il possède une capture valide. Quand les deux dossiers sont vides, la section et le lien « Voir les statistiques » disparaissent.
+## Déploiement Apache
 
-Vérifiez les chiffres affichés dans `data/projects.php`, sous `featuredProject` → `stats` → `visites` ou `membres`. Les champs `value` et `label` règlent la valeur et le libellé. Renseignez si possible la période (`period`), la source (`source`) et la définition d’un membre actif (`definition`). Les champs facultatifs laissés vides sont masqués. Les valeurs sont configurées manuellement, sans analyse automatique des chiffres dans les images.
+1. Conservez `app/`, `config/`, `data/`, `scripts/` et `portfolio/` au même niveau. Configurez le `DocumentRoot` du domaine sur **le seul dossier `portfolio/`**. Dans [config.php](config/config.php), `PUBLIC_PATH` doit désigner ce même dossier. Les liens du site partent de la racine du domaine.
+2. Activez PHP, HTTPS et `mod_rewrite`. Autorisez les directives du [fichier .htaccess](portfolio/.htaccess). Il redirige le trafic HTTP vers HTTPS, configure les pages d’erreur et transmet à `index.php` les requêtes qui ne correspondent à aucun fichier ou dossier existant.
+3. Transférez le CV et vérifiez les droits d’écriture du cache RSS. Préservez le cache du serveur lors des mises à jour si sa version est plus récente que celle du dépôt.
+4. Testez l’accueil, le lien du CV, la veille et les mentions légales. Vérifiez aussi le chargement de `/css/base.css` et de `/js/app.js`. Les icônes Font Awesome, Spotify, GitHub, Marked et Three.js nécessitent un accès réseau depuis le navigateur.
 
-## Structure du projet
+## Auteur et licence
 
-```text
-.
-├── config/
-|   ├── .htaccess                     # Accès direct interdit
-│   └── config.php                    # Constantes de chemins
-├── data/
-|   ├── .htaccess                     # Accès direct interdit
-│   ├── cache/                        # Cache RSS généré (news.json)
-│   ├── experience.php                # Parcours professionnel et scolaire
-│   ├── media.php                     # Médias et sélections
-│   ├── projects.php                  # Projets
-│   ├── settings.php                  # Présentation et réglages de contenu
-│   └── skills.php                    # Compétences
-├── scripts/
-│   ├── news_feed.py                  # Récupération, filtrage et cache des flux RSS
-│   └── refresh_news.php              # Actualisation CLI conditionnelle du cache RSS
-├── app/
-|   ├── .htaccess                     # Accès direct interdit
-│   ├── Core/
-│   │   ├── Controller.php            # Contrôleur de base
-│   │   ├── DataStore.php             # Chargement et cache des jeux de données
-│   │   └── Router.php                # Routage des pages et de l’API
-│   ├── Controllers/
-│   │   ├── GitHubController.php      # Réponse JSON GitHub
-│   │   └── HomeController.php        # Accueil et mentions
-│   ├── Models/
-│   │   ├── GitHubApi.php             # Appel à l’API GitHub
-│   │   ├── NewsFeed.php              # Chargement des articles de la veille
-│   │   └── Portfolio.php             # Assemblage des données du portfolio
-│   └── Views/
-│       ├── blog/                     # Veille technologique (?display=blog)
-│       ├── home/                     # Page d’accueil
-│       ├── mentions/                 # Mentions légales
-│       ├── partials/                 # Présentation, projets, parcours, compétences, intérêts et Halloween
-│       └── layout.php                # Document HTML partagé
-├── public/                           # Seul document root à exposer
-│   ├── index.php                     # Contrôleur frontal et autoloader
-│   ├── .htaccess                     # Réécritures, HTTPS et pages d’erreur Apache
-│   ├── assets/                       # Images, logos et modèle 3D
-│   ├── css/
-│   │   ├── base.css                  # Styles communs
-│   │   └── components/               # Composants CSS, dont blog.css et readme.css
-│   ├── downloads/                    # CV et styles associés
-│   ├── error/                        # Pages d’erreur statiques
-│   ├── js/
-│   │   ├── app.js                    # Entrée des modules client
-│   │   ├── core/                     # Observable
-│   │   ├── controllers/              # Orchestration des interactions
-│   │   ├── events/                   # Événement 3D Halloween
-│   │   ├── models/                   # État client
-│   │   └── views/                    # Rendu et hooks DOM
-│   ├── robots.txt
-│   └── sitemap.xml
-├── LICENSE
-└── README.md
-```
+**Noa RIBOTE--MORAL** · [Portfolio](https://noaribote.fr/) · [GitHub](https://github.com/noaribote) · [LinkedIn](https://www.linkedin.com/in/ribote-noa)
 
-## Publication
-
-Configurez le serveur pour que le document root pointe vers `public/`. `public/.htaccess` envoie les requêtes ne correspondant pas à un fichier ou dossier existant vers `public/index.php`, et configure les redirections HTTPS et pages d’erreur Apache.
-
-## Licence
-
-Le fichier [LICENSE](LICENSE) autorise la lecture du code et la redistribution de sa version originale non modifiée, sous réserve de conserver la licence et d’attribuer clairement l’auteur avec un lien vers le dépôt. La modification, l’adaptation et la redistribution de versions modifiées sont interdites sans autorisation écrite préalable.
-
-## Auteur
-
-**RIBOTE--MORAL Noa** : [Portfolio](https://www.noaribote.fr) · [GitHub](https://github.com/noaribote) · [LinkedIn](https://www.linkedin.com/in/ribote-noa)
+La [licence](LICENSE) autorise la lecture et la redistribution du code original intact, avec conservation du copyright et de la licence, attribution claire et lien vers le dépôt d’origine. Toute modification, adaptation ou distribution d’une version modifiée exige l’autorisation écrite préalable de l’auteur.
