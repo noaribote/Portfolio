@@ -318,6 +318,7 @@ body.mentions-open { overflow: hidden; }
     letter-spacing: -.025em;
 }
 .card [data-repo-description] { flex: 1; }
+.portfolio :is(details.project-details, .skillsContent details) { overflow: clip; }
 .project-details { margin-top: 16px; }
 .project-details summary { color: var(--darkBlue); font-size: 14px; cursor: pointer; }
 .project-details p { margin-top: 12px; }
