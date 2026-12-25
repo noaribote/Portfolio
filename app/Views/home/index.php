@@ -49,7 +49,7 @@
         </div>
         <figure class="portrait">
             <div class="modalView">
-                <img src="/assets/images/noa/noaribote.webp" alt="Portrait de Noa Ribote--Moral" fetchpriority="high">
+                <img src="/assets/images/noa/noaribote2.webp" alt="Portrait de Noa Ribote--Moral" fetchpriority="high">
             </div>
             <p class="sideText">Développeur web et chef de projet</p>
             <figcaption>Noa Ribote--Moral · il / lui</figcaption>
