@@ -5,6 +5,5 @@ portfolio/downloads/*
 !portfolio/downloads/views/
 
 test/
-TODO.txt
-TODO.md
+TODO.*
 .vscode/
