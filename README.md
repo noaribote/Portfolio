@@ -41,6 +41,7 @@ Ce portfolio présente mon parcours, mes compétences, mes projets et mes centre
 - Navigation adaptée aux écrans mobiles.
 - Page de mentions légales (`?display=mentions`).
 - Veille technologique sur les articles RSS du Journal du Hacker et de Developpez.com (`?display=blog`), filtrée par thèmes et triée par date.
+- Du 31 décembre au 6 janvier inclus, quatre feux d’artifice décollent du bas de l’écran à l’ouverture de l’accueil, ou trois si la fenêtre fait moins de 700 px de large. Ils explosent dans le haut de l’écran puis s’estompent. En mode de réduction des animations, les fusées montent à la verticale et les gerbes s’ouvrent plus lentement, sans flash.
 - Animation 3D d’Halloween le 31 octobre, selon la date du serveur PHP.
 - Du 20 au 27 décembre inclus, sept cadeaux 3D tombent à l’ouverture de l’accueil, avec 300 ms entre chaque départ. Chaque cadeau tourne sur les axes X et Y à son propre rythme. Le mode de réduction des animations limite les rotations et supprime les mouvements latéraux.
 - Route JSON pour récupérer les informations publiques d’un dépôt GitHub.
@@ -55,6 +56,7 @@ Ce portfolio présente mon parcours, mes compétences, mes projets et mes centre
 | Vues | PHP et HTML, avec layout partagé |
 | Client | Modules JavaScript pour la navigation, le carrousel, les projets, le lecteur de README et les filtres du parcours |
 | Styles | CSS dans `portfolio/css/`, organisé en base et composants |
+| Feux d’artifice du Nouvel An | Canvas 2D |
 | Animations 3D d’Halloween et de Noël | Three.js et FBXLoader en local, rendu WebGL 2 ou SVG en secours |
 | Icônes | Font Awesome chargé depuis CDN |
 | Hébergement | Apache avec `mod_rewrite` et PHP (racine web dans `portfolio/`) |
@@ -119,10 +121,11 @@ Lorsqu’un événement est actif, `layout.php` charge le style commun et la vue
 
 | Événement | Scène JavaScript | Modèles dans `portfolio/assets/models/` |
 | --- | --- | --- |
+| Nouvel An | [fireworks.js](portfolio/js/views/events/fireworks.js) | Aucun |
 | Halloween | [halloween.js](portfolio/js/views/events/halloween.js) | `RunningZombie3D.fbx` |
 | Noël | [christmas.js](portfolio/js/views/events/christmas.js) | `presents/present.fbx`, `presents/present-reverse.fbx` et `presents/present-noel.fbx` |
 
-Le fichier partagé dans `portfolio/js/vendor/` est livré avec le site. Pour le reconstruire, exécutez les commandes suivantes depuis la racine du dépôt en remplaçant `CHEMIN_TEMP` par un dossier de travail vide hors du dépôt. Cette étape facultative nécessite Node.js et npm.
+Le module Three.js dans `portfolio/js/vendor/` est livré avec le site et chargé uniquement pour les scènes 3D. Pour le reconstruire, exécutez les commandes suivantes depuis la racine du dépôt en remplaçant `CHEMIN_TEMP` par un dossier de travail vide hors du dépôt. Cette étape facultative nécessite Node.js et npm.
 
 ```sh
 npm install --prefix CHEMIN_TEMP three@0.170.0 fflate@0.8.2 esbuild@0.25.12
@@ -183,8 +186,8 @@ node scripts/build-events.cjs CHEMIN_TEMP
 │   │   ├── core/                     # Observable
 │   │   ├── controllers/              # Orchestration des interactions
 │   │   ├── models/                   # État client
-│   │   ├── vendor/                   # Bibliothèques tierces des deux animations
-│   │   └── views/                    # Vues DOM et scènes 3D dans events/
+│   │   ├── vendor/                   # Bibliothèques tierces des animations 3D
+│   │   └── views/                    # Vues DOM et scènes saisonnières dans events/
 │   ├── robots.txt
 │   └── sitemap.xml
 ├── LICENSE
