@@ -491,7 +491,40 @@ body.mentions-open { overflow: hidden; }
 .skills dt { color: var(--darkBlue); font: 22px var(--serif); }
 .skills dd:last-child { font-size: 14px; text-align: right; }
 
-#skills h3 { margin: 36px 0 16px; }
+.skills-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 20px;
+    margin: 36px 0 16px;
+}
+#skills { position: relative; }
+#skills h3 { margin: 0; }
+.skills-legend {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: clamp(44px, 6vw, 84px);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font: 12px/1.6 var(--mono);
+}
+.skills-legend span[data-skill-level] {
+    width: 12px; height: 12px;
+    border-radius: 2px;
+    background: currentColor;
+}
+.margin-skills-names { margin: 0 7px }
+[data-skill-level] { cursor: pointer; }
+[data-skill-level="3"] { color: #94989e; }
+[data-skill-level="2"] { color: #505152; }
+[data-skill-level="1"] { color: #0d0d0e; }
+[data-skill-level="0"] { color: var(--darkBlue); font-weight: 600; }
+@media (prefers-contrast: more) {
+    [data-skill-level="3"] { color: var(--muted); }
+}
 .skillsContent {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
@@ -504,6 +537,7 @@ body.mentions-open { overflow: hidden; }
     cursor: pointer;
     padding-block: 16px;
     font-size: 15px;
+    user-select: none;
 }
 .portfolio summary::marker, .portfolio summary:hover { color: var(--bordeaux); }
 .skillsContent ul {

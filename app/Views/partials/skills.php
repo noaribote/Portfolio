@@ -16,14 +16,32 @@
         <?php endforeach; ?>
     </dl>
     <p class="stack"><?= $safe(implode(' · ', $data['languages'])) ?></p>
-    <h3>Domaines techniques</h3>
+    <?php
+    $skillLevels = [
+        3 => 'Utilisé',
+        2 => 'Acquis',
+        1 => 'Confirmé',
+        0 => 'Maîtrisé',
+    ];
+    ?>
+    <div class="skills-heading">
+        <h3>Domaines techniques</h3>
+        <p class="skills-legend" aria-hidden="true">
+            <span class="margin-skills-names"><?= $safe($skillLevels[3]) ?></span>
+            <?php foreach ($skillLevels as $level => $label): ?>
+                <span data-skill-level="<?= $level ?>" title="<?= $safe($label) ?>"></span>
+            <?php endforeach; ?>
+            <span class="margin-skills-names"><?= $safe($skillLevels[0]) ?></span>
+        </p>
+    </div>
     <div class="skillsContent">
         <?php foreach ($data['SkillsDomainesTechniques'] as $domain => $skills): ?>
             <details>
                 <summary><?= $safe($domain) ?></summary>
                 <ul>
                     <?php foreach ($skills as $skill): ?>
-                        <li><?= $safe($skill['name']) ?></li>
+                        <li data-skill-level="<?= $safe($skill['level']) ?>"
+                            title="<?= $safe($skillLevels[$skill['level']]) ?>"><?= $safe($skill['name']) ?></li>
                     <?php endforeach; ?>
                 </ul>
             </details>

@@ -18,6 +18,11 @@ final class Portfolio
             DataStore::all('experience')
         );
 
+        foreach ($data['SkillsDomainesTechniques'] as $domain => $skills) {
+            usort($skills, static fn(array $a, array $b): int => $a['level'] <=> $b['level']);
+            $data['SkillsDomainesTechniques'][$domain] = $skills;
+        }
+
         $images = json_decode(file_get_contents(DATA_PATH . '/image-variants.json'), true, 512, JSON_THROW_ON_ERROR);
         $data['imageVariants'] = $images['variants'];
         $data['featuredProject']['stats'] = self::withScreenshots($data['featuredProject']['stats'], $images['stats']);
