@@ -55,6 +55,8 @@ img, iframe {
     user-select: none;
 }
 
+.site-header picture, .paths-card-heading picture, .footerBAS picture { display: contents; }
+
 .wrap { width: min(1120px, 88%); margin-inline: auto; }
 a { text-underline-offset: .25em; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
@@ -62,8 +64,7 @@ a { text-underline-offset: .25em; }
     html { scroll-behavior: smooth; }
 }
 @media (prefers-reduced-motion: reduce) {
-    /* Conserver les transitions déclenchées sur les aperçus et la piste des films. */
-    :not(.repo-preview > img, .repo-preview > .animatedArrow, .movie-viewport > .rightCenter),
+    :not(.repo-preview img, .repo-preview > .animatedArrow, .movie-viewport > .rightCenter),
     *::before, *::after {
         transition-duration: 0s !important;
     }

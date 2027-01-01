@@ -1,17 +1,23 @@
-<?php if ($data['showMentions']): ?>
+<?php
+$safe = static fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+$assetUrl = static fn(string $path) => '/assets/' . implode('/', array_map('rawurlencode', explode('/', $path)));
+$picture = static function (string $file, string $alt, bool $lazy = true) use ($data, $assetUrl, $safe): void {
+    $sources = $data['imageVariants'][$file] ?? [];
+    require VIEW_PATH . '/partials/picture.php';
+};
+if ($data['showMentions']): ?>
     <div class="MentionsContent FlexCenter">
         <?php require VIEW_PATH . '/mentions/index.php'; ?>
     </div>
 <?php elseif ($data['showBlog']): ?>
     <?php require VIEW_PATH . '/blog/index.php'; ?>
 <?php else:
-    $safe = static fn($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
     $githubUrl = static fn(array $project) => 'https://github.com/noaribote/' . $project['repo'];
 ?>
 <header class="site-header FlexCenter">
     <nav class="wrap FlexCenter2" aria-label="Navigation principale">
         <div class="position-left FlexCenter2">
-            <img src="/assets/images/logo.png" alt="">
+            <?php $picture('images/logo.avif', '', false); ?>
             <div class="responsiveQuotes">
                 <strong>Noa RIBOTE</strong>
                 <p><i class="fa-regular fa-circle-dot"></i>&nbsp;Développeur Full-Stack &amp; Étudiant</p>
@@ -49,7 +55,7 @@
         </div>
         <figure class="portrait">
             <div class="modalView">
-                <img src="/assets/images/noa/noaribote2.webp" alt="Portrait de Noa Ribote--Moral" fetchpriority="high">
+                <?php $picture('images/noa/noaribote2.avif', 'Portrait de Noa Ribote--Moral', false); ?>
             </div>
             <p class="sideText">Développeur web et chef de projet</p>
             <figcaption>Noa Ribote--Moral · il / lui</figcaption>
@@ -107,7 +113,7 @@
     </section>
     <section id="end" class="FlexCenter">
         <div class="footerBAS">
-            <span><img src="/assets/images/logo.png" alt=""></span>
+            <span><?php $picture('images/logo.avif', ''); ?></span>
             <span id="copyRightAnnee">© <?= date('Y') ?> RIBOTE--MORAL Noa</span>
             <span class="style_buttons" id="mentionsBTN"><a href="/?display=mentions">Mentions légales</a></span>
             <span class="style_buttons" id="sourceBTN"><a href="https://github.com/noaribote/Portfolio" target="_blank" rel="noopener noreferrer">Code source du site</a></span>

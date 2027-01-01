@@ -20,7 +20,7 @@
                     <div class="rightCenter FlexCenter2">
                         <?php $place = 1; foreach ($data['Movies'] as $movie => $title): ?>
                             <div class="movie-poster">
-                                <img src="/assets/images/movie/<?= $safe($movie) ?>.webp" alt="<?= $safe($title) ?>" loading="lazy">
+                                <img src="/assets/images/movie/<?= $safe($movie) ?>.avif" alt="<?= $safe($title) ?>" loading="lazy">
                                 <span class="movie-rank FlexCenter">
                                     <?php if ($place === 1): ?>
                                         <i class="fa-solid fa-trophy" aria-label="Premier"></i>

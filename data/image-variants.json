@@ -1,0 +1,108 @@
+{
+  "variants": {
+    "images/logo.avif": {
+      "400": "logo-w78.avif"
+    },
+    "images/logo/AL.avif": {
+      "740": "AL-w86.avif"
+    },
+    "images/logo/ALOUSFRANCE.avif": {
+      "740": "ALOUSFRANCE-w86.avif"
+    },
+    "images/logo/CC.avif": {
+      "740": "CC-w86.avif"
+    },
+    "images/logo/CI.avif": {
+      "740": "CI-w86.avif"
+    },
+    "images/logo/DI.avif": {
+      "740": "DI-w86.avif"
+    },
+    "images/logo/FM.avif": {
+      "740": "FM-w86.avif"
+    },
+    "images/logo/G4.avif": {
+      "740": "G4-w86.avif"
+    },
+    "images/logo/JM.avif": {
+      "740": "JM-w86.avif"
+    },
+    "images/logo/PIX.avif": {
+      "740": "PIX-w86.avif"
+    },
+    "images/logo/PN.avif": {
+      "740": "PN-w86.avif"
+    },
+    "images/logo/RE.avif": {
+      "740": "RE-w86.avif"
+    },
+    "images/logo/UGA-dark.avif": {
+      "740": "UGA-dark-w86.avif"
+    },
+    "images/logo/UGA-light.avif": {
+      "740": "UGA-light-w86.avif"
+    },
+    "images/noa/noaribote2.avif": {
+      "700": "noaribote2-h467.avif",
+      "1260": "noaribote2-h560.avif"
+    },
+    "images/noa/noaribote_signature.avif": {
+      "680": "noaribote_signature-w270.avif"
+    },
+    "images/projects/ALOUS-FRANCE-website.avif": {
+      "400": "ALOUS-FRANCE-website-w410.avif",
+      "480": "ALOUS-FRANCE-website-w484.avif",
+      "740": "ALOUS-FRANCE-website-w725.avif",
+      "1024": "ALOUS-FRANCE-website-w493.avif"
+    },
+    "images/projects/ASF.avif": {
+      "400": "ASF-w410.avif",
+      "480": "ASF-w484.avif",
+      "740": "ASF-w725.avif",
+      "1024": "ASF-w493.avif"
+    },
+    "images/projects/Arbor.avif": {
+      "400": "Arbor-w410.avif",
+      "480": "Arbor-w484.avif",
+      "740": "Arbor-w725.avif",
+      "1024": "Arbor-w493.avif"
+    },
+    "images/projects/Instagram-Data-Viewer.avif": {
+      "400": "Instagram-Data-Viewer-w410.avif",
+      "480": "Instagram-Data-Viewer-w484.avif",
+      "740": "Instagram-Data-Viewer-w725.avif",
+      "1024": "Instagram-Data-Viewer-w493.avif"
+    },
+    "images/projects/Noa_chids-XMB.avif": {
+      "400": "Noa_chids-XMB-w410.avif",
+      "480": "Noa_chids-XMB-w484.avif",
+      "700": "Noa_chids-XMB-w687.avif",
+      "940": "Noa_chids-XMB-w909.avif"
+    },
+    "images/projects/TheWalkingDead-Universe.avif": {
+      "400": "TheWalkingDead-Universe-w410.avif",
+      "480": "TheWalkingDead-Universe-w484.avif",
+      "740": "TheWalkingDead-Universe-w725.avif",
+      "1024": "TheWalkingDead-Universe-w493.avif"
+    },
+    "images/projects/chmod-calculator.avif": {
+      "400": "chmod-calculator-w410.avif",
+      "480": "chmod-calculator-w484.avif",
+      "740": "chmod-calculator-w725.avif",
+      "1024": "chmod-calculator-w493.avif"
+    },
+    "images/projects/mw4-menu.avif": {
+      "400": "mw4-menu-w410.avif",
+      "480": "mw4-menu-w484.avif",
+      "740": "mw4-menu-w725.avif",
+      "1024": "mw4-menu-w493.avif"
+    },
+    "images/projects/tPlan.avif": {
+      "400": "tPlan-w410.avif",
+      "480": "tPlan-w484.avif",
+      "740": "tPlan-w725.avif",
+      "1024": "tPlan-w493.avif"
+    }
+  },
+  "stats": {}
+}

@@ -18,7 +18,9 @@ final class Portfolio
             DataStore::all('experience')
         );
 
-        $data['featuredProject']['stats'] = self::withScreenshots($data['featuredProject']['stats']);
+        $images = json_decode(file_get_contents(DATA_PATH . '/image-variants.json'), true, 512, JSON_THROW_ON_ERROR);
+        $data['imageVariants'] = $images['variants'];
+        $data['featuredProject']['stats'] = self::withScreenshots($data['featuredProject']['stats'], $images['stats']);
         $pdf = '/downloads/RIBOTE--MORAL_Noa_CV_' . $data['pdfCV'] . '.pdf';
         $data['cvUrl'] = is_file(PUBLIC_PATH . $pdf) ? $pdf : '/downloads/views/html/cv-developpeur.html';
 
@@ -36,26 +38,14 @@ final class Portfolio
         return $data;
     }
 
-    private static function withScreenshots(array $stats): array
+    private static function withScreenshots(array $stats, array $screenshots): array
     {
         $visible = [];
         foreach ($stats as $key => $stat) {
-            $directory = '/assets/images/projects/xmb-stats/' . $key . '/';
-            $base = PUBLIC_PATH . $directory;
-            if (!is_dir($base) || !is_readable($base)) {
-                continue;
-            }
-
-            $images = [];
-            foreach (scandir($base) ?: [] as $name) {
-                if (!preg_match('/\.(png|jpe?g|webp)$/i', $name) || !is_file($base . $name)) {
-                    continue;
-                }
-                $size = @getimagesize($base . $name);
-                if ($size && $size[0] && $size[1] && in_array($size[2], [IMAGETYPE_PNG, IMAGETYPE_JPEG, IMAGETYPE_WEBP], true)) {
-                    $images[] = $directory . rawurlencode($name);
-                }
-            }
+            $images = array_values(array_filter($screenshots[$key] ?? [], static fn(array $image): bool =>
+                is_file(PUBLIC_PATH . '/assets/' . $image['preview']) &&
+                is_file(PUBLIC_PATH . '/assets/' . $image['full'])
+            ));
             if ($images) {
                 $visible[$key] = $stat + ['images' => $images];
             }

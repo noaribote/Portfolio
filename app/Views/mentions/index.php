@@ -56,6 +56,6 @@ Site web : <a href="https://www.ovhcloud.com" target="_blank" rel="noopener">www
 <h2>X. Contact</h2>
 <p>Pour toute question concernant le site ou ces mentions légales : <a href="mailto:noaribotemoral@gmail.com">noaribotemoral@gmail.com</a></p>
 <div class="contentSignature">
-    <img src="/assets/images/noa/noaribote_signature.webp" alt="signature">
+    <?php $picture('images/noa/noaribote_signature.avif', 'Signature de Noa Ribote--Moral'); ?>
 </div>
 </div>

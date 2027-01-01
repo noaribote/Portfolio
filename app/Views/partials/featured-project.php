@@ -31,9 +31,8 @@ $repository = $githubUrl($project);
                             <?php if (!empty($stat['definition'])): ?><p><?= $safe($stat['definition']) ?></p><?php endif; ?>
                         </figcaption>
                         <?php foreach ($stat['images'] as $index => $image): ?>
-                            <a href="<?= $safe($image) ?>" target="_blank" rel="noopener noreferrer">
-                                <img src="<?= $safe($image) ?>" loading="lazy" decoding="async"
-                                     alt="Agrandir la capture des statistiques de <?= $safe($stat['label']) ?> (<?= $index + 1 ?>)">
+                            <a href="<?= $assetUrl($image['full']) ?>" target="_blank" rel="noopener noreferrer">
+                                <?php $picture($image['preview'], 'Agrandir la capture des statistiques de ' . $stat['label'] . ' (' . ($index + 1) . ')'); ?>
                             </a>
                         <?php endforeach; ?>
                     </figure>

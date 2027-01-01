@@ -9,7 +9,7 @@
 
 [Voir le portfolio](https://www.noaribote.fr) · [Code source](https://github.com/noaribote/Portfolio) · [Me contacter](mailto:noaribotemoral@gmail.com)
 
-![Capture](portfolio/assets/siteweb.png)
+![Capture](portfolio/assets/siteweb.avif)
 
 </div>
 
@@ -22,6 +22,7 @@
 - [Stack technique](#stack-technique)
 - [Démarrage rapide](#démarrage-rapide)
 - [Utilisation](#utilisation)
+- [Images AVIF](#images-avif)
 - [Structure du projet](#structure-du-projet)
 - [Publication](#publication)
 - [Licence](#licence)
@@ -56,6 +57,7 @@ Ce portfolio présente mon parcours, mes compétences, mes projets et mes centre
 | Vues | PHP et HTML, avec layout partagé |
 | Client | Modules JavaScript pour la navigation, le carrousel, les projets, le lecteur de README et les filtres du parcours |
 | Styles | CSS dans `portfolio/css/`, organisé en base et composants |
+| Images locales | AVIF préencodés, sélection par le navigateur avec `<picture>` |
 | Feux d’artifice du Nouvel An | Canvas 2D |
 | Animations 3D d’Halloween et de Noël | Three.js et FBXLoader en local, rendu WebGL 2 ou SVG en secours |
 | Icônes | Font Awesome chargé depuis CDN |
@@ -68,7 +70,7 @@ La galerie affiche d’abord les introductions de `data/projects.php`. Le naviga
 ### Prérequis
 
 - PHP 8 ou plus récent en ligne de commande. Aucune base de données ni installation via Composer ou npm n’est nécessaire.
-- Un navigateur récent.
+- Un navigateur prenant en charge AVIF.
 - Python 3 (pour récupérer et mettre en cache les flux RSS de la page de veille).
 - Une connexion Internet pour Spotify, Font Awesome, GitHub et Marked. Les animations saisonnières utilisent les fichiers locaux.
 
@@ -110,8 +112,8 @@ Les contenus des projets, compétences, expériences et formations sont stockés
 
 - **Présentation** — Modifiez le texte partagé avec la méta-description dans `app/Views/partials/description.php` et les coordonnées dans `app/Views/home/index.php`.
 - **CV** — Indiquez la date dans `pdfCV` de `data/settings.php` et déposez le fichier `portfolio/downloads/RIBOTE--MORAL_Noa_CV_JJ-MM-AA.pdf`. Git ignore ce PDF, qui doit être transféré séparément. En son absence, le bouton ouvre la [version HTML](portfolio/downloads/views/html/cv-developpeur.html).
-- **Projets** — Dans `data/projects.php`, modifiez `featuredProject` pour le projet à la une et `Projects` pour la galerie. Placez les captures dans `portfolio/assets/images/projects/`.
-- **Statistiques XMB** — Renseignez les chiffres dans `featuredProject.stats` et ajoutez des captures anonymisées au format PNG, JPEG ou WebP dans les sous-dossiers `visites/` et `membres/` de `portfolio/assets/images/projects/xmb-stats/`. Seuls les indicateurs avec une capture valide apparaissent.
+- **Projets** — Dans `data/projects.php`, modifiez `featuredProject` pour le projet à la une et `Projects` pour la galerie. Indiquez le nom AVIF sans suffixe de taille dans `image`. Placez la source dans `portfolio/assets/originals/images/projects/` et [régénérez les images](#images-avif).
+- **Statistiques XMB** — Renseignez les chiffres dans `featuredProject.stats` et ajoutez des captures **déjà anonymisées** dans les sous-dossiers `visites/` et `membres/` de `portfolio/assets/originals/images/projects/xmb-stats/`. Régénérez les images après chaque ajout ou retrait. Chaque capture fournit un aperçu et un agrandissement AVIF accessible au clic. Les indicateurs sans capture restent masqués.
 
 ### Événements saisonniers
 
@@ -132,6 +134,37 @@ npm install --prefix CHEMIN_TEMP three@0.170.0 fflate@0.8.2 esbuild@0.25.12
 node scripts/build-events.cjs CHEMIN_TEMP
 ```
 
+## Images AVIF
+
+Le site utilise des fichiers statiques. PHP lit `data/image-variants.json` et prépare les balises `<source media>` de chaque `<picture>`. Le navigateur choisit le fichier correspondant à la largeur de la fenêtre avant le téléchargement, y compris sans JavaScript. Les affiches du carrousel et la bannière Instagram ont une taille fixe. La modale des README et les lecteurs Spotify affichent aussi des ressources externes, gérées par leurs hébergeurs.
+
+Le générateur ajoute 50 px à la dimension de référence, conserve les proportions et limite le résultat à la définition de la source. Pour les captures de projets, il inclut le zoom de 5 % au survol. Les plages ci-dessous suivent les changements de colonnes dans `portfolio/css/components/main.css`.
+
+| Emplacement | Largeur de fenêtre en px, par ordre croissant | Dimension AVIF en px, dans le même ordre |
+| --- | --- | --- |
+| Galerie | ≤ 400, ≤ 480, ≤ 740, ≤ 1024, au-delà | largeurs 410, 484, 725, 493, 602 |
+| Projet à la une | ≤ 400, ≤ 480, ≤ 700, ≤ 940, au-delà | largeurs 410, 484, 687, 909, 678 |
+| Portrait | ≤ 700, ≤ 1260, au-delà | hauteurs 467, 560, 474 |
+| Signature | ≤ 680, au-delà | largeurs 270, 330 |
+| Logo de navigation | ≤ 400, au-delà | largeurs 78, 90 |
+| Logos du parcours | ≤ 740, au-delà | largeurs 86, 98 |
+| Affiches et bannière | toutes | affiches de 270 px de haut, bannière de 154 px de large |
+
+### Originaux
+
+Les fichiers sous `portfolio/assets/originals/` conservent leur nom, leur extension et leur arborescence. Ils sont **publics par URL directe**, par exemple `https://www.noaribote.fr/assets/originals/images/noa/noaribote2.webp`. Le site ne propose aucun lien vers eux. Apache interdit le listing du dossier et envoie `X-Robots-Tag: noindex, nofollow` si `mod_headers` est actif. Toute personne connaissant l’URL peut les télécharger, métadonnées comprises.
+
+### Régénération
+
+Les AVIF et le fichier JSON sont livrés avec le site. Pour modifier les images, déposez les sources PNG, JPEG, WebP, ICO ou AVIF sous `portfolio/assets/originals/`. Utilisez Node.js 20.9 ou supérieur, npm et FFmpeg (pour décoder les ICO). Depuis la racine du dépôt, remplacez `CHEMIN_TEMP` par un dossier de travail vide hors du dépôt.
+
+```sh
+npm install --prefix CHEMIN_TEMP sharp@0.35.6
+node scripts/build-images.cjs CHEMIN_TEMP
+```
+
+Le script écrit les AVIF sous `portfolio/assets/` et reconstruit `data/image-variants.json`. Publiez-les ensemble. Si la mise en page ou le projet à la une change, ajustez les règles de `layout()` dans [build-images.cjs](scripts/build-images.cjs). Les deux ICO identiques partagent un favicon et les photos inutilisées gardent leur définition.
+
 ## Structure du projet
 
 ```text
@@ -143,6 +176,7 @@ node scripts/build-events.cjs CHEMIN_TEMP
 │   ├── .htaccess                     # Accès direct interdit
 │   ├── cache/                        # Cache RSS généré (news.json)
 │   ├── experience.php                # Parcours professionnel et scolaire
+│   ├── image-variants.json           # Variantes AVIF et captures XMB générées
 │   ├── media.php                     # Médias et sélections
 │   ├── projects.php                  # Projets
 │   ├── settings.php                  # Date du CV et dimensions des lecteurs Spotify
@@ -150,6 +184,7 @@ node scripts/build-events.cjs CHEMIN_TEMP
 ├── scripts/
 │   ├── .htaccess                     # Accès direct interdit
 │   ├── build-events.cjs              # Reconstruction du module Three.js partagé
+│   ├── build-images.cjs              # Génération hors ligne des images AVIF
 │   ├── news_feed.py                  # Récupération, filtrage et cache des flux RSS
 │   └── refresh_news.php              # Actualisation CLI conditionnelle du cache RSS
 ├── app/
@@ -175,7 +210,8 @@ node scripts/build-events.cjs CHEMIN_TEMP
 ├── portfolio/                        # Seule racine web à exposer
 │   ├── index.php                     # Contrôleur frontal et autoloader
 │   ├── .htaccess                     # Réécritures, HTTPS et pages d’erreur Apache
-│   ├── assets/                       # Images, logos et modèles 3D
+│   ├── assets/                       # Images AVIF et modèles 3D
+│   │   └── originals/                # Fichiers source accessibles par URL directe
 │   ├── css/
 │   │   ├── base.css                  # Styles communs
 │   │   └── components/               # Composants CSS, dont blog.css
@@ -196,7 +232,7 @@ node scripts/build-events.cjs CHEMIN_TEMP
 
 ## Publication
 
-Configurez le `DocumentRoot` d’Apache sur `portfolio/`, comme indiqué par `PUBLIC_PATH` dans `config/config.php`. Activez `mod_rewrite` et autorisez les directives du fichier `.htaccess`. `portfolio/.htaccess` envoie les requêtes ne correspondant pas à un fichier ou dossier existant vers `portfolio/index.php`, et configure les redirections HTTPS et pages d’erreur Apache.
+Configurez le `DocumentRoot` d’Apache sur `portfolio/`, comme indiqué par `PUBLIC_PATH` dans `config/config.php`. Activez `mod_rewrite` et `mod_mime` et autorisez les directives des deux fichiers `.htaccess` publics, dont `Options -Indexes` dans `assets/originals/`. `portfolio/.htaccess` déclare le type `image/avif`, envoie les requêtes ne correspondant pas à un fichier ou dossier existant vers `portfolio/index.php` et configure les redirections HTTPS et pages d’erreur Apache.
 
 ## Licence
 

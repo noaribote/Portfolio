@@ -21,7 +21,7 @@
                 <span class="paths-marker" aria-hidden="true"></span>
                 <article class="paths-card">
                     <div class="paths-card-heading">
-                        <img src="/assets/images/logo/<?= $safe($logo) ?>.webp" alt="" loading="lazy">
+                        <?php $picture('images/logo/' . $logo . '.avif', ''); ?>
                         <div class="paths-card-title">
                             <h3><?= $safe($title) ?></h3>
                             <p><?= $safe(implode(' · ', array_filter([$organization, $type, $place]))) ?></p>

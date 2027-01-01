@@ -238,6 +238,7 @@ body.mentions-open { overflow: hidden; }
     overflow: hidden;
 }
 .feature .repo-preview { aspect-ratio: 1919 / 907; }
+.repo-preview picture { display: block; height: 100%; }
 .repo-preview img {
     display: block;
     width: 100%;
@@ -434,7 +435,7 @@ body.mentions-open { overflow: hidden; }
     gap: 16px;
 }
 
-.paths-card-heading > img {
+.paths-card-heading img {
     user-select: none;
     pointer-events: none;
     width: 48px;
@@ -716,7 +717,7 @@ body.mentions-open { overflow: hidden; }
     .facts span { padding-left: 12px; }
     .paths-card { padding: 18px; }
     .paths-card-heading { flex-wrap: wrap; gap: 12px; }
-    .paths-card-heading > img { width: 36px; height: 36px; }
+    .paths-card-heading img { width: 36px; height: 36px; }
     .paths-card-title h3 { font-size: 21px; }
     .paths-date { flex-basis: 100%; text-align: left; }
     .paths-description, .paths-project { margin-left: 0; }

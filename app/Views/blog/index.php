@@ -1,7 +1,7 @@
 <main class="blog-page">
     <header class="blog-header">
         <nav class="limited FlexCenter2 blog-nav">
-            <img src="/assets/images/logo.png" alt="logo">
+            <img src="/assets/images/logo.avif" width="40" height="40" alt="logo">
             <div class="responsiveQuotes">
                 <h4>Noa RIBOTE</h4>
                 <p><i class="fa-regular fa-circle-dot"></i>&nbsp;Veille informatique</p>
