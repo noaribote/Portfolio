@@ -72,34 +72,3 @@ nav :is(button, .responsiveOpac):hover {
 
 #responsiveNAV[aria-expanded="false"] .fa-xmark,
 #responsiveNAV[aria-expanded="true"] .fa-bars-staggered { display: none; }
-
-@media (max-width: 930px) {
-    .position-left { max-width: calc(100% - 48px); }
-    .ResponsiveNabarBTN { display: block; }
-    #responsiveNAV { margin: 0; padding: 8px; }
-    .position-right { display: none; }
-    .position-right.responsivenavbar {
-        display: flex;
-        flex-direction: column;
-        background: var(--papierFonce);
-        top: 90px;
-        width: 100%;
-        padding: 10px 0 20px;
-        box-shadow: 0 12px 20px #202d4315;
-    }
-    .responsivenavbar .responsiveOpac { padding: 16px 20px; font-size: 14px; }
-}
-
-@media (max-width: 930px) and (scripting: none) {
-    .site-header { height: auto; }
-    .site-header nav { flex-direction: column; padding-block: 16px; gap: 12px; }
-    .ResponsiveNabarBTN { display: none; }
-    .position-left, .position-right { position: static; max-width: 100%; }
-    .position-right { display: flex; flex-wrap: wrap; justify-content: center; }
-}
-
-@media (max-width: 400px) {
-    .site-header nav p { font-size: 9px; }
-    .site-header nav img { width: 28px; }
-    .site-header nav p i { display: none; }
-}
