@@ -9,9 +9,13 @@
 @media (max-width: 900px) {
     .blog-nav { gap: 10px !important; }
 
+    .mentions .mentions-back,
+    .blog-back {
+        padding: 9px 10px !important;
+    }
+
     .blog-back {
         max-width: 48%;
-        padding: 9px 10px !important;
         text-align: center;
         line-height: 1.35;
     }
